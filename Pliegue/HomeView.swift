@@ -14,25 +14,25 @@ struct HomeView: View {
         VStack(spacing: 0) {
             Spacer()
             SheetIcon().frame(width: 112, height: 112)
-            Text("pliegue").font(.display(72)).foregroundStyle(p.ink).padding(.top, 28)
+            Text(verbatim: "pliegue").font(.display(72)).foregroundStyle(p.ink).padding(.top, 28)
             Text("Un doblez. Una decisión.").font(.text(17)).foregroundStyle(p.quiet)
             if store.bestScore > 0 {
-                let medal = Medal.forScore(store.bestScore).map { " · " + $0.label } ?? ""
-                Text("Récord " + formatScore(store.bestScore) + medal)
+                let medal = Medal.forScore(store.bestScore).map { " · " + loc($0.label) } ?? ""
+                Text("Récord \(formatScore(store.bestScore))\(medal)")
                     .font(.text(15, .medium)).foregroundStyle(p.ink).padding(.top, 40)
             }
             VStack(spacing: 12) {
                 PillButton(title: "Jugar") { onPlay(false) }
                 PillButton(title: "Puzles", primary: false, action: onPuzzles)
                 PillButton(title: "Reto diario", primary: false) { onPlay(true) }
-                Text("Hoy: \(today.rule.name) · \(today.rule.description.lowercased())")
+                Text("Hoy: \(loc(today.rule.name)) · \(loc(today.rule.description).lowercased())")
                     .font(.text(14)).foregroundStyle(p.quiet).multilineTextAlignment(.center)
                 if store.totalStars > 0 {
                     Text("Puzles: \(store.totalStars) de \(Puzzle.maxStars) estrellas").font(.text(14)).foregroundStyle(p.quiet)
                 }
                 let dailyBest = store.dailyBest(for: today.key)
                 if dailyBest > 0 {
-                    Text("Mejor de hoy: " + formatScore(dailyBest)).font(.text(14)).foregroundStyle(p.quiet)
+                    Text("Mejor de hoy: \(formatScore(dailyBest))").font(.text(14)).foregroundStyle(p.quiet)
                 }
             }
             .padding(.top, 24)

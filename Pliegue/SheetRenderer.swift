@@ -206,9 +206,9 @@ enum SheetRenderer {
                 t.draw(Text("PERFECTO").font(.text(13, .semibold)).tracking(3).foregroundColor(p.accent),
                        at: CGPoint(x: center.x, y: center.y - 28))
             }
-            t.draw(Text("+" + formatScore(outcome.points)).font(.text(28, .semibold)).foregroundColor(p.accent), at: center)
+            t.draw(Text(verbatim: "+" + formatScore(outcome.points)).font(.text(28, .semibold)).foregroundColor(p.accent), at: center)
             if outcome.multiplier > 1 {
-                t.draw(Text("racha " + formatMultiplier(outcome.multiplier)).font(.text(14, .medium)).foregroundColor(p.quiet),
+                t.draw(Text("racha \(formatMultiplier(outcome.multiplier))").font(.text(14, .medium)).foregroundColor(p.quiet),
                        at: CGPoint(x: center.x, y: center.y + 26))
             }
         }

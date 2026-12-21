@@ -44,11 +44,11 @@ struct GameView: View {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Puzle \(level.number)").font(.display(36)).foregroundStyle(p.ink)
-                    Text(level.title).font(.text(14)).foregroundStyle(p.quiet)
+                    Text(loc(level.title)).font(.text(14)).foregroundStyle(p.quiet)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("\(puzzle.moves)").font(.display(36)).foregroundStyle(p.ink)
+                    Text(verbatim: "\(puzzle.moves)").font(.display(36)).foregroundStyle(p.ink)
                     Text("dobleces · objetivo \(level.par)").font(.text(12)).foregroundStyle(p.quiet)
                 }
             }
@@ -57,13 +57,13 @@ struct GameView: View {
             let state = model.state
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(formatScore(displayedScore(now))).font(.display(44)).foregroundStyle(p.ink)
+                    Text(verbatim: formatScore(displayedScore(now))).font(.display(44)).foregroundStyle(p.ink)
                     if state?.daily == true {
-                        Text("Reto diario · \(Today.now().rule.name)").font(.text(13)).foregroundStyle(p.quiet)
+                        Text("Reto diario · \(loc(Today.now().rule.name))").font(.text(13)).foregroundStyle(p.quiet)
                     }
                 }
                 Spacer()
-                Text("racha " + formatMultiplier(Scoring.streakMultiplier(state?.streak ?? 0)))
+                Text("racha \(formatMultiplier(Scoring.streakMultiplier(state?.streak ?? 0)))")
                     .font(.text(14, .medium))
                     .foregroundStyle(p.quiet)
                 Button(action: model.pause) {
@@ -95,7 +95,7 @@ struct GameView: View {
     private var footer: some View {
         if let state = model.state, let level = model.level(for: state) {
             VStack(spacing: 4) {
-                Text(state.lastOutcome?.stained == true ? "Una mancha bloquea ese doblez" : level.hint)
+                Text(state.lastOutcome?.stained == true ? String(localized: "Una mancha bloquea ese doblez") : loc(level.hint))
                     .font(.text(16, .medium))
                     .foregroundStyle(p.ink)
                     .multilineTextAlignment(.center)
@@ -119,10 +119,10 @@ struct GameView: View {
     private var hint: String {
         guard let s = model.state else { return "" }
         let tutorialDone = model.store.tutorialDone
-        if s.phase == .ready && s.daily { return "Regla de hoy: " + Today.now().rule.description.lowercased() }
-        if s.phase == .ready { return "Agarra un borde y dobla la hoja" }
-        if !tutorialDone && s.stageIndex == 1 && s.elapsedMs < 16_000 { return "Un doblez puede llevar varios puntos" }
-        if !tutorialDone && s.stageIndex == 2 && s.elapsedMs < 26_000 { return "Evita las manchas" }
+        if s.phase == .ready && s.daily { return String(localized: "Regla de hoy: \(loc(Today.now().rule.description).lowercased())") }
+        if s.phase == .ready { return String(localized: "Agarra un borde y dobla la hoja") }
+        if !tutorialDone && s.stageIndex == 1 && s.elapsedMs < 16_000 { return String(localized: "Un doblez puede llevar varios puntos") }
+        if !tutorialDone && s.stageIndex == 2 && s.elapsedMs < 26_000 { return String(localized: "Evita las manchas") }
         return ""
     }
 
@@ -269,12 +269,12 @@ private struct ResultView: View {
         Overlay(opacity: 0.86) {
             VStack(spacing: 0) {
                 if result?.newBest == true {
-                    Text(state.daily ? "MEJOR DEL DÍA" : "NUEVO RÉCORD")
+                    (state.daily ? Text("MEJOR DEL DÍA") : Text("NUEVO RÉCORD"))
                         .font(.text(14, .semibold)).tracking(3).foregroundStyle(p.accent)
                 } else {
                     Spacer().frame(height: 18)
                 }
-                Text(formatScore(state.score)).font(.display(88)).foregroundStyle(p.ink)
+                Text(verbatim: formatScore(state.score)).font(.display(88)).foregroundStyle(p.ink)
                 Text("puntos · \(state.foldCount) pliegues").font(.text(16)).foregroundStyle(p.quiet)
                 HStack(spacing: 28) {
                     stat("Mejor doblez", "+" + formatScore(state.bestFoldPoints))
@@ -284,14 +284,14 @@ private struct ResultView: View {
                 .padding(.top, 28)
                 VStack(spacing: 2) {
                     if let medal = Medal.forScore(state.score) {
-                        Text("Medalla de " + medal.label.lowercased()).font(.text(18, .medium)).foregroundStyle(p.accent)
+                        Text(medalText(medal)).font(.text(18, .medium)).foregroundStyle(p.accent)
                     }
                     if let next = Medal.allCases.first(where: { state.score < $0.threshold }) {
-                        Text("Faltan \(formatScore(next.threshold - state.score)) para \(next.label.lowercased())")
+                        Text(missingText(next.threshold - state.score, for: next))
                             .font(.text(15)).foregroundStyle(p.quiet)
                     }
                     if let result {
-                        Text((state.daily ? "Mejor de hoy: " : "Récord: ") + formatScore(result.best))
+                        (state.daily ? Text("Mejor de hoy: \(formatScore(result.best))") : Text("Récord: \(formatScore(result.best))"))
                             .font(.text(15)).foregroundStyle(p.quiet).padding(.top, 6)
                     }
                 }
@@ -302,9 +302,9 @@ private struct ResultView: View {
         }
     }
 
-    private func stat(_ label: String, _ value: String) -> some View {
+    private func stat(_ label: LocalizedStringKey, _ value: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.text(22, .medium)).foregroundStyle(p.ink)
+            Text(verbatim: value).font(.text(22, .medium)).foregroundStyle(p.ink)
             Text(label).font(.text(13)).foregroundStyle(p.quiet)
         }
     }
@@ -324,12 +324,14 @@ private struct PuzzleResultView: View {
         Overlay(opacity: 0.88) {
             VStack(spacing: 0) {
                 Text("Puzle \(level.number) resuelto").font(.text(15, .medium)).foregroundStyle(p.quiet)
-                Text(level.title).font(.display(44)).foregroundStyle(p.ink).multilineTextAlignment(.center)
+                Text(loc(level.title)).font(.display(44)).foregroundStyle(p.ink).multilineTextAlignment(.center)
                 StarRow(filled: progress.stars, size: 44, spacing: 14).padding(.top, 24)
-                Text("\(progress.moves) \(progress.moves == 1 ? "doblez" : "dobleces") · objetivo \(level.par)")
+                (progress.moves == 1
+                    ? Text("\(progress.moves) doblez · objetivo \(level.par)")
+                    : Text("\(progress.moves) dobleces · objetivo \(level.par)"))
                     .font(.text(16)).foregroundStyle(p.quiet).padding(.top, 16)
                 if progress.stars < 3 {
-                    Text("Se puede en \(level.par) \(level.par == 1 ? "doblez" : "dobleces")")
+                    (level.par == 1 ? Text("Se puede en \(level.par) doblez") : Text("Se puede en \(level.par) dobleces"))
                         .font(.text(15, .medium)).foregroundStyle(p.accent)
                 } else if improved {
                     Text("¡Perfecto!").font(.text(15, .medium)).foregroundStyle(p.accent)

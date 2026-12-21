@@ -41,6 +41,12 @@ swift test
 
 Comprueban la geometría del doblez, la puntuación, que toda hoja generada tiene solución (500 semillas), las reglas del Reto diario y que cada hoja del Puzle se resuelve exactamente en su mínimo de dobleces. También se pueden ejecutar desde Xcode abriendo `PliegueCore/Package.swift`.
 
+## Idiomas
+
+Español (idioma base), inglés y francés, en `Pliegue/Localizable.xcstrings`. Los textos que vienen del motor (títulos y pistas de las hojas, reglas del día, medallas) se traducen con `loc()` usando la frase en español como clave; si añades una hoja o una regla, añade también su traducción al catálogo. Los números usan el formato del idioma del teléfono (2.030, 2,030 o 2 030).
+
+Para probar otro idioma sin cambiar el del iPhone: *Product > Scheme > Edit Scheme… > Run > Options > App Language*.
+
 ## Diferencias con Android
 
 - **Generador de números al azar propio** (SplitMix64), para que una semilla dé siempre la misma hoja en cualquier versión de iOS. Por eso el Reto diario de un mismo día es igual en todos los iPhone, pero no coincide con la hoja de Android. La regla del día sí coincide.
