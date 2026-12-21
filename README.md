@@ -62,3 +62,8 @@ Para probar otro idioma sin cambiar el del iPhone: *Product > Scheme > Edit Sche
 ## Contexto
 
 `docs/CONTEXTO.md` recoge las decisiones de diseño, las reglas y los pendientes de todo el proyecto, incluida la versión de Android.
+
+## Soporte y privacidad
+
+- [SUPPORT.md](SUPPORT.md): URL de soporte para la App Store.
+- [PRIVACY.md](PRIVACY.md): política de privacidad (la app no recopila datos).
