@@ -48,24 +48,25 @@ private struct LevelCell: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 6) {
-                Text(verbatim: "\(level.number)").font(.display(32)).foregroundStyle(unlocked ? p.ink : p.quiet.opacity(0.6))
-                if unlocked {
-                    StarRow(filled: stars, size: 12, spacing: 3)
-                } else {
-                    Text("bloqueado").font(.text(11)).foregroundStyle(p.quiet)
+            // La forma define el tamaño: ocupa todo el ancho de la columna y
+            // su alto sale de la proporción. El número y las estrellas van encima.
+            RoundedRectangle(cornerRadius: 16)
+                .fill(unlocked ? p.paper : Color.clear)
+                .overlay {
+                    if !unlocked { RoundedRectangle(cornerRadius: 16).strokeBorder(p.quiet.opacity(0.3), lineWidth: 1.5) }
                 }
-            }
-            .frame(maxWidth: .infinity)
-            .aspectRatio(0.9, contentMode: .fit)
-            .background {
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(unlocked ? p.paper : Color.clear)
-                    .overlay {
-                        if !unlocked { RoundedRectangle(cornerRadius: 16).strokeBorder(p.quiet.opacity(0.3), lineWidth: 1.5) }
+                .aspectRatio(0.9, contentMode: .fit)
+                .overlay {
+                    VStack(spacing: 6) {
+                        Text(verbatim: "\(level.number)").font(.display(32)).foregroundStyle(unlocked ? p.ink : p.quiet.opacity(0.6))
+                        if unlocked {
+                            StarRow(filled: stars, size: 12, spacing: 3)
+                        } else {
+                            Text("bloqueado").font(.text(11)).foregroundStyle(p.quiet)
+                        }
                     }
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 16))
+                }
+                .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
         .disabled(!unlocked)
