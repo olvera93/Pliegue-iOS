@@ -3,7 +3,7 @@ import PliegueCore
 
 /// Botón en forma de píldora: relleno de tinta si es el principal, solo contorno si no.
 struct PillButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var primary = true
     var width: CGFloat? = 240
     let action: () -> Void
@@ -31,7 +31,7 @@ struct PillButton: View {
 }
 
 struct QuietButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var enabled = true
     let action: () -> Void
     @Environment(\.palette) private var p
@@ -88,21 +88,39 @@ struct StarRow: View {
     }
 }
 
-/// 2030 → "2.030".
+/// Puntuación con el separador de miles del idioma del teléfono: 2.030, 2,030 o 2 030.
 func formatScore(_ value: Int) -> String {
-    let digits = Array(String(value))
-    var out = ""
-    for (i, ch) in digits.enumerated() {
-        if i > 0 && (digits.count - i) % 3 == 0 { out.append(".") }
-        out.append(ch)
-    }
-    return out
+    value.formatted(.number)
 }
 
-/// 1,2 → "×1,2"; 2 → "×2".
+/// Multiplicador con el separador decimal del idioma: ×1,2 o ×1.2; ×2 sin decimales.
 func formatMultiplier(_ m: Float) -> String {
-    if m == m.rounded() { return "×\(Int(m))" }
-    return "×" + String(format: "%.1f", m).replacingOccurrences(of: ".", with: ",")
+    "×" + Double(m).formatted(.number.precision(.fractionLength(0...1)))
+}
+
+/// Traduce un texto que llega del motor (títulos y pistas de hojas, reglas del día).
+/// Las claves están en español en Localizable.xcstrings.
+func loc(_ key: String) -> String {
+    NSLocalizedString(key, comment: "")
+}
+
+/// «Medalla de bronce», «Bronze medal», «Médaille de bronze»…
+func medalText(_ medal: Medal) -> String {
+    switch medal {
+    case .bronze: return String(localized: "Medalla de bronce")
+    case .silver: return String(localized: "Medalla de plata")
+    case .gold: return String(localized: "Medalla de oro")
+    }
+}
+
+/// «Faltan 470 para plata» y sus traducciones.
+func missingText(_ missing: Int, for medal: Medal) -> String {
+    let n = formatScore(missing)
+    switch medal {
+    case .bronze: return String(localized: "Faltan \(n) para bronce")
+    case .silver: return String(localized: "Faltan \(n) para plata")
+    case .gold: return String(localized: "Faltan \(n) para oro")
+    }
 }
 
 func clamp01(_ x: Double) -> Double { min(max(x, 0), 1) }

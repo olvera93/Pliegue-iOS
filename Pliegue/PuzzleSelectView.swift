@@ -14,7 +14,7 @@ struct PuzzleSelectView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 Text("Puzles").font(.display(44)).foregroundStyle(p.ink).padding(.top, 16)
-                Text(Puzzle.chapterName).font(.text(16)).foregroundStyle(p.quiet)
+                Text(loc(Puzzle.chapterName)).font(.text(16)).foregroundStyle(p.quiet)
                 HStack(spacing: 8) {
                     StarRow(filled: 1, total: 1, size: 16)
                     Text("\(store.totalStars) de \(Puzzle.maxStars)").font(.text(15)).foregroundStyle(p.ink)
@@ -49,7 +49,7 @@ private struct LevelCell: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                Text("\(level.number)").font(.display(32)).foregroundStyle(unlocked ? p.ink : p.quiet.opacity(0.6))
+                Text(verbatim: "\(level.number)").font(.display(32)).foregroundStyle(unlocked ? p.ink : p.quiet.opacity(0.6))
                 if unlocked {
                     StarRow(filled: stars, size: 12, spacing: 3)
                 } else {
@@ -69,6 +69,6 @@ private struct LevelCell: View {
         }
         .buttonStyle(.plain)
         .disabled(!unlocked)
-        .accessibilityLabel(unlocked ? "Jugar \(level.title)" : "Hoja \(level.number) bloqueada")
+        .accessibilityLabel(unlocked ? Text("Jugar \(loc(level.title))") : Text("Hoja \(level.number) bloqueada"))
     }
 }
