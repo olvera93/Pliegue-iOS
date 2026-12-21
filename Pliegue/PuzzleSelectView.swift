@@ -1,0 +1,74 @@
+import PliegueCore
+import SwiftUI
+
+struct PuzzleSelectView: View {
+    let model: GameModel
+    let onPlay: (_ levelIndex: Int) -> Void
+    let onBack: () -> Void
+    @Environment(\.palette) private var p
+
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 3)
+
+    var body: some View {
+        let store = model.store
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Puzles").font(.display(44)).foregroundStyle(p.ink).padding(.top, 16)
+                Text(Puzzle.chapterName).font(.text(16)).foregroundStyle(p.quiet)
+                HStack(spacing: 8) {
+                    StarRow(filled: 1, total: 1, size: 16)
+                    Text("\(store.totalStars) de \(Puzzle.maxStars)").font(.text(15)).foregroundStyle(p.ink)
+                }
+                .padding(.top, 10)
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(Array(Puzzle.levels.enumerated()), id: \.offset) { index, level in
+                        LevelCell(level: level, stars: store.stars(for: index), unlocked: store.isUnlocked(index)) {
+                            onPlay(index)
+                        }
+                    }
+                }
+                .padding(.top, 24)
+                Text("Capítulo 2 · próximamente")
+                    .font(.text(14)).foregroundStyle(p.quiet)
+                    .frame(maxWidth: .infinity).padding(.top, 28)
+                QuietButton(title: "Volver", action: onBack)
+                    .frame(maxWidth: .infinity).padding(.top, 8)
+            }
+            .padding(24)
+        }
+    }
+}
+
+private struct LevelCell: View {
+    let level: PuzzleLevel
+    let stars: Int
+    let unlocked: Bool
+    let action: () -> Void
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Text("\(level.number)").font(.display(32)).foregroundStyle(unlocked ? p.ink : p.quiet.opacity(0.6))
+                if unlocked {
+                    StarRow(filled: stars, size: 12, spacing: 3)
+                } else {
+                    Text("bloqueado").font(.text(11)).foregroundStyle(p.quiet)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .aspectRatio(0.9, contentMode: .fit)
+            .background {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(unlocked ? p.paper : Color.clear)
+                    .overlay {
+                        if !unlocked { RoundedRectangle(cornerRadius: 16).strokeBorder(p.quiet.opacity(0.3), lineWidth: 1.5) }
+                    }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+        .disabled(!unlocked)
+        .accessibilityLabel(unlocked ? "Jugar \(level.title)" : "Hoja \(level.number) bloqueada")
+    }
+}
