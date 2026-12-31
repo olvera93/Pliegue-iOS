@@ -10,14 +10,29 @@ public struct PuzzleLevel {
     public let stains: [Vec2]
 }
 
+/// Un tramo de hojas seguidas. `range` apunta a `Puzzle.levels`, porque las estrellas se guardan por
+/// posición en esa lista: los capítulos nuevos van siempre al final.
+public struct PuzzleChapter {
+    public let name: String
+    public let range: Range<Int>
+}
+
 public enum Puzzle {
     /// Todas las hojas del modo Puzle tienen la misma proporción (alto / ancho).
     public static let aspect: Float = 1.5
     public static let holeRadius: Float = 0.085
-    public static let chapterName = "Capítulo 1 · Papel"
 
-    public static var levels: [PuzzleLevel] { Chapter1.levels }
+    public static let levels: [PuzzleLevel] = Chapter1.levels + Chapter2.levels
+    public static let chapters: [PuzzleChapter] = [
+        PuzzleChapter(name: "Capítulo 1 · Papel", range: 0..<Chapter1.levels.count),
+        PuzzleChapter(name: "Capítulo 2 · Cartón", range: Chapter1.levels.count..<levels.count),
+    ]
     public static var maxStars: Int { levels.count * 3 }
+
+    /// Indica si la hoja es la última de su capítulo.
+    public static func endsChapter(_ levelIndex: Int) -> Bool {
+        chapters.contains { $0.range.upperBound == levelIndex + 1 }
+    }
 
     /// Tres estrellas con el mínimo de dobleces, dos con uno más, una en cualquier otro caso.
     public static func stars(moves: Int, par: Int) -> Int {

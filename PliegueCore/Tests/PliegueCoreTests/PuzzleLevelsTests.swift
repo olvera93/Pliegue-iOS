@@ -33,6 +33,29 @@ final class PuzzleLevelsTests: XCTestCase {
         }
     }
 
+    func testChaptersCoverEveryLevelInOrder() {
+        XCTAssertEqual(Puzzle.chapters.flatMap { Array($0.range) }, Array(Puzzle.levels.indices))
+        XCTAssertEqual(Puzzle.levels.map(\.number), Array(1...Puzzle.levels.count))
+        XCTAssertTrue(Puzzle.endsChapter(11))
+        XCTAssertFalse(Puzzle.endsChapter(12))
+        XCTAssertTrue(Puzzle.endsChapter(23))
+    }
+
+    /// Margen con el borde y separación entre marcas, para que ninguna hoja quede ilegible.
+    func testEveryLevelIsWellFormed() {
+        for level in Puzzle.levels {
+            XCTAssertEqual(level.dots.count, level.holes.count, "hoja \(level.number)")
+            let points = level.dots + level.holes
+            for (i, a) in points.enumerated() {
+                XCTAssertTrue((0.085...0.915).contains(a.x) && (0.085...1.415).contains(a.y), "hoja \(level.number)")
+                for b in points[(i + 1)...] {
+                    let dx = a.x - b.x, dy = a.y - b.y
+                    XCTAssertGreaterThan((dx * dx + dy * dy).squareRoot(), 0.19, "hoja \(level.number)")
+                }
+            }
+        }
+    }
+
     func testStainRejectsTheFoldAndItDoesNotCount() throws {
         let index = try XCTUnwrap(Puzzle.levels.firstIndex { !$0.stains.isEmpty })
         let start = engine.startPuzzle(Puzzle.levels[index], index: index)

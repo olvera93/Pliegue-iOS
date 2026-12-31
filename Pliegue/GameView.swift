@@ -145,6 +145,7 @@ struct GameView: View {
                     if let puzzle = state.puzzle, let level = model.level(for: state) {
                         PuzzleResultView(
                             level: level, progress: puzzle, improved: model.puzzleRecord?.improved == true,
+                            endsChapter: Puzzle.endsChapter(puzzle.levelIndex),
                             hasNext: puzzle.levelIndex < Puzzle.levels.count - 1,
                             onNext: { if !model.nextPuzzleLevel() { onExit() } },
                             onRetry: model.restart,
@@ -314,6 +315,7 @@ private struct PuzzleResultView: View {
     let level: PuzzleLevel
     let progress: PuzzleProgress
     let improved: Bool
+    let endsChapter: Bool
     let hasNext: Bool
     let onNext: () -> Void
     let onRetry: () -> Void
@@ -336,11 +338,12 @@ private struct PuzzleResultView: View {
                 } else if improved {
                     Text("¡Perfecto!").font(.text(15, .medium)).foregroundStyle(p.accent)
                 }
-                Group {
+                VStack(spacing: 16) {
+                    if endsChapter {
+                        Text("Capítulo completo").font(.text(18, .medium)).foregroundStyle(p.accent)
+                    }
                     if hasNext {
                         PillButton(title: "Siguiente", action: onNext)
-                    } else {
-                        Text("Capítulo completo").font(.text(18, .medium)).foregroundStyle(p.accent)
                     }
                 }
                 .padding(.top, 36)
