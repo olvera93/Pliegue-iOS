@@ -50,6 +50,12 @@ final class GameModel {
     private(set) var puzzleRecord: PuzzleRecord?
     private(set) var undoCount = 0
 
+    /// Doblez que propone la pista. Se borra en cuanto cambia la hoja.
+    private(set) var hint: Fold?
+    private(set) var searchingHint = false
+    /// La pista no encontró salida desde aquí: hay que deshacer.
+    private(set) var hintDeadEnd = false
+
     // Momentos de cada cambio, para que la vista calcule las animaciones a partir del reloj.
     private(set) var foldTime: TimeInterval = 0
     private(set) var layoutTime: TimeInterval = 0
@@ -118,6 +124,7 @@ final class GameModel {
         puzzleRecord = nil
         history.removeAll()
         undoCount = 0
+        clearHint()
     }
 
     /// Arranca la partida con la proporción de la hoja medida en pantalla (alto / ancho).
@@ -204,12 +211,37 @@ final class GameModel {
         apply(engine.resume(s))
     }
 
+    // MARK: - Pista
+
+    /// Busca el siguiente doblez fuera del hilo principal, porque las hojas grandes tardan un momento.
+    /// Cuando haya cuenta de anuncios, el video voluntario se muestra antes de llamar a esta función.
+    func requestHint() {
+        guard let s = state, s.puzzle != nil, s.phase == .playing, hint == nil, !searchingHint else { return }
+        searchingHint = true
+        Task { @MainActor [weak self] in
+            let fold = await Task.detached(priority: .userInitiated) { PuzzleSolver.nextFold(s) }.value
+            guard let self, self.searchingHint, let now = self.state,
+                  now.foldCount == s.foldCount, now.layoutId == s.layoutId,
+                  now.puzzle?.levelIndex == s.puzzle?.levelIndex else { return }
+            self.searchingHint = false
+            self.hint = fold
+            self.hintDeadEnd = fold == nil
+        }
+    }
+
+    private func clearHint() {
+        hint = nil
+        searchingHint = false
+        hintDeadEnd = false
+    }
+
     // MARK: - Estado y bucle
 
     private func apply(_ next: GameState) {
         let old = state
         let now = Date().timeIntervalSinceReferenceDate
         if old?.layoutId != next.layoutId { layoutTime = now }
+        if old?.layoutId != next.layoutId || old?.foldCount != next.foldCount { clearHint() }
         if let old, old.score != next.score {
             scoreFrom = old.score
             scoreTime = now

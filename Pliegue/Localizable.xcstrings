@@ -618,6 +618,22 @@
         }
       }
     },
+    "Desde aquí no hay salida: deshaz un doblez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No way out from here: undo a fold"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’issue d’ici : annule un pli"
+          }
+        }
+      }
+    },
     "Deshacer": {
       "localizations": {
         "en": {
@@ -630,6 +646,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler le pli"
+          }
+        }
+      }
+    },
+    "Dobla por la línea punteada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fold along the dashed line"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plie le long de la ligne pointillée"
           }
         }
       }
@@ -1559,6 +1591,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parfaits"
+          }
+        }
+      }
+    },
+    "Pista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice"
           }
         }
       }

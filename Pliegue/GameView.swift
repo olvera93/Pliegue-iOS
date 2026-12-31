@@ -95,14 +95,20 @@ struct GameView: View {
     private var footer: some View {
         if let state = model.state, let level = model.level(for: state) {
             VStack(spacing: 4) {
-                Text(state.lastOutcome?.stained == true ? String(localized: "Una mancha bloquea ese doblez") : loc(level.hint))
+                Text(puzzleMessage(state, level))
                     .font(.text(16, .medium))
                     .foregroundStyle(p.ink)
                     .multilineTextAlignment(.center)
-                HStack(spacing: 8) {
-                    QuietButton(title: "Deshacer", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
-                    QuietButton(title: "Reiniciar", action: model.restart)
-                    QuietButton(title: "Niveles", action: onExit)
+                // En una fila si cabe; en pantallas estrechas o en francés, en dos.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 0) {
+                        hintButtons(state)
+                        levelButtons
+                    }
+                    VStack(spacing: 0) {
+                        HStack(spacing: 8) { hintButtons(state) }
+                        HStack(spacing: 8) { levelButtons }
+                    }
                 }
             }
             .padding(.bottom, 4)
@@ -114,6 +120,25 @@ struct GameView: View {
                 .frame(height: 56)
                 .animation(.easeInOut(duration: 0.3), value: hint)
         }
+    }
+
+    @ViewBuilder
+    private func hintButtons(_ state: GameState) -> some View {
+        QuietButton(title: "Pista", enabled: state.phase == .playing && model.hint == nil && !model.searchingHint, action: model.requestHint)
+        QuietButton(title: "Deshacer", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
+    }
+
+    @ViewBuilder
+    private var levelButtons: some View {
+        QuietButton(title: "Reiniciar", action: model.restart)
+        QuietButton(title: "Niveles", action: onExit)
+    }
+
+    private func puzzleMessage(_ state: GameState, _ level: PuzzleLevel) -> String {
+        if model.hint != nil { return String(localized: "Dobla por la línea punteada") }
+        if model.hintDeadEnd { return String(localized: "Desde aquí no hay salida: deshaz un doblez") }
+        if state.lastOutcome?.stained == true { return String(localized: "Una mancha bloquea ese doblez") }
+        return loc(level.hint)
     }
 
     private var hint: String {
@@ -223,7 +248,7 @@ private struct SheetView: View {
             ghost = lerp(Vec2(0.02, y), Vec2(endX, y), eased)
             ghostAlpha = Float(clamp01(t / 0.12) * (1 - clamp01((t - 0.8) / 0.15)))
         }
-        return SheetVisuals(foldK: Float(foldK), burst: Float(burst), appear: Float(appear), ghost: ghost, ghostAlpha: ghostAlpha)
+        return SheetVisuals(foldK: Float(foldK), burst: Float(burst), appear: Float(appear), ghost: ghost, ghostAlpha: ghostAlpha, hint: model.hint)
     }
 }
 

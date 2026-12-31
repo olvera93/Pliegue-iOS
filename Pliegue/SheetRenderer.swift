@@ -29,6 +29,8 @@ struct SheetVisuals {
     /// Dedo fantasma del tutorial, en unidades de hoja, y su opacidad.
     var ghost: Vec2?
     var ghostAlpha: Float
+    /// Doblez que propone la pista, si hay una a la vista.
+    var hint: Fold?
 }
 
 enum SheetRenderer {
@@ -136,7 +138,17 @@ enum SheetRenderer {
             drawBurst(ctx, s, v, p, r)
         }
 
-        // 8. Dedo fantasma del tutorial.
+        // 8. Pista: la línea del pliegue, el punto que hay que mover y su hueco.
+        if let hint = v.hint {
+            if let edge = FoldMath.creaseSegment(hint, s.aspect) {
+                ctx.stroke(line(r.px(edge.a), r.px(edge.b)), with: .color(p.accent),
+                           style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [7, 7]))
+            }
+            ctx.stroke(circle(r.px(hint.grab), dotRadius + 6), with: .color(p.accent), lineWidth: 2)
+            ctx.stroke(circle(r.px(hint.to), CGFloat(Puzzle.holeRadius) * r.scale + 4), with: .color(p.accent), lineWidth: 2)
+        }
+
+        // 9. Dedo fantasma del tutorial.
         if let ghost = v.ghost, v.ghostAlpha > 0 {
             let c = r.px(ghost)
             let a = Double(v.ghostAlpha)
