@@ -698,6 +698,22 @@
         }
       }
     },
+    "Dobla por la línea y suelta cuando los huecos lleguen a los círculos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fold along the line and let go when the holes reach the circles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plie le long de la ligne et lâche quand les trous arrivent sur les cercles"
+          }
+        }
+      }
+    },
     "Dos dobleces, dos parejas": {
       "extractionState": "manual",
       "localizations": {
@@ -728,6 +744,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deux en un"
+          }
+        }
+      }
+    },
+    "Dos huecos se mueven a la vez": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two holes move at once"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux trous bougent en même temps"
           }
         }
       }
@@ -796,23 +829,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deux paires"
-          }
-        }
-      }
-    },
-    "Dos parejas y un punto suelto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Two pairs and a loose dot"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deux paires et un point isolé"
           }
         }
       }
@@ -1003,23 +1019,6 @@
         }
       }
     },
-    "Esta pide cuatro dobleces": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This one takes four folds"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celle-ci demande quatre plis"
-          }
-        }
-      }
-    },
     "Evita las manchas": {
       "localizations": {
         "en": {
@@ -1196,6 +1195,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Des trous plus petits"
+          }
+        }
+      }
+    },
+    "Huecos más pequeños: apunta bien": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smaller holes: aim carefully"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des trous plus petits : vise bien"
           }
         }
       }
@@ -2002,23 +2018,6 @@
         }
       }
     },
-    "Seis puntos en tres dobleces": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Six dots in three folds"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Six points en trois plis"
-          }
-        }
-      }
-    },
     "Seis puntos, la menor cantidad de dobleces": {
       "extractionState": "manual",
       "localizations": {
@@ -2383,6 +2382,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un pli. Une décision."
+          }
+        }
+      }
+    },
+    "Un hueco se mueve: suelta cuando pase": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One hole moves: let go as it passes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trou bouge : lâche quand il passe"
           }
         }
       }

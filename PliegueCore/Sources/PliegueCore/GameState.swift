@@ -3,12 +3,22 @@ public struct InkDot: Equatable, Hashable {
     public var pos: Vec2
 }
 
+/// Vaivén de un hueco del modo Puzle alrededor de su sitio.
+public struct Sway: Equatable {
+    public let home: Vec2
+    public let by: Vec2
+}
+
 public struct Hole: Equatable {
     public let id: Int
     public var pos: Vec2
     public var radius: Float
     /// Velocidad en unidades de hoja por segundo; cero si el hueco no deriva.
     public var drift: Vec2 = .zero
+    public var sway: Sway? = nil
+
+    /// Su sitio en la hoja, aunque ahora mismo esté en otro punto del vaivén.
+    public var home: Vec2 { sway?.home ?? pos }
 }
 
 public struct Stain: Equatable {
@@ -70,6 +80,8 @@ public struct PuzzleProgress: Equatable {
 }
 
 public struct GameState: Equatable {
+    public var hasMovingHoles: Bool { holes.contains { $0.sway != nil } }
+
     public var phase: Phase
     public var aspect: Float
     public var seed: Int64

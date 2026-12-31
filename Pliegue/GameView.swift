@@ -124,7 +124,9 @@ struct GameView: View {
 
     @ViewBuilder
     private func hintButtons(_ state: GameState) -> some View {
-        QuietButton(title: "Pista (ver video)", enabled: state.phase == .playing && model.hint == nil && model.hintStatus != .loading, action: model.requestHint)
+        if HintAds.isAvailable {
+            QuietButton(title: "Pista (ver video)", enabled: state.phase == .playing && model.hint == nil && model.hintStatus != .loading, action: model.requestHint)
+        }
         QuietButton(title: "Deshacer", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
     }
 
@@ -135,7 +137,11 @@ struct GameView: View {
     }
 
     private func puzzleMessage(_ state: GameState, _ level: PuzzleLevel) -> String {
-        if model.hint != nil { return String(localized: "Dobla por la línea punteada") }
+        if model.hint != nil {
+            return state.hasMovingHoles
+                ? String(localized: "Dobla por la línea y suelta cuando los huecos lleguen a los círculos")
+                : String(localized: "Dobla por la línea punteada")
+        }
         switch model.hintStatus {
         case .loading: return String(localized: "Buscando una pista…")
         case .deadEnd: return String(localized: "Desde aquí no hay salida: deshaz un doblez")

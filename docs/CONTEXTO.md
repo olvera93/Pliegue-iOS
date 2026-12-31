@@ -61,6 +61,7 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 - Deshacer y Reiniciar siempre disponibles. Cada hoja se desbloquea al resolver la anterior.
 - **Capítulo 1 · Papel:** 12 hojas en `app/src/main/java/com/pliegue/game/puzzle/Chapter1.kt`, todas con proporción 1,5 y huecos de radio 0,085.
 - **Capítulos 2 · Cartón y 3 · Seda (por ahora solo en iOS):** 12 hojas cada uno en `Chapter2.swift` (tres o cuatro dobleces) y `Chapter3.swift` (cuatro o cinco). Se eligieron por dificultad: doblar siempre lo que más puntos encaja casi nunca da tres estrellas. Van a continuación en `Puzzle.levels`: las estrellas se guardan por posición, así que los capítulos nuevos se añaden siempre al final.
+- **Movimiento y precisión (solo iOS):** en 10 hojas de los capítulos 2 y 3 uno o dos huecos van y vienen (`motions`), y en otras 6 los huecos son más pequeños (`holeRadius` 0,06). Todos los vaivenes de una hoja comparten ritmo y pasan por su sitio a la vez cada 3 segundos, así que el `par` siempre se puede lograr. Para llevar estos capítulos a Android hay que portar también `Sway` y `withClock`.
 - Los niveles se generaron con `tools/niveles/generar.py` y se verificaron con un resolvedor. Un doblez útil siempre lleva un punto exactamente a un hueco, así que basta probar el pliegue de cada pareja (punto, hueco).
 - `PuzzleLevelsTest` repite esa comprobación con el motor real.
 
@@ -105,7 +106,7 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 
 - Un único anuncio, voluntario: un video de AdMob a cambio de una pista en el modo Puzle. Nada de Google se conecta hasta que el jugador lo pide.
 - La pista se busca antes del video. Si no hay salida, se avisa sin video.
-- `HintAds.swift` y `Pliegue-Info.plist` llevan claves de **prueba**. Hay que cambiarlas por las propias antes de publicar.
+- Mientras `AdKeys.production` sea nil en `HintAds.swift`, el botón de pista solo sale en desarrollo, con anuncios de prueba. Para activarlo hay que poner ahí el bloque propio y en `Pliegue-Info.plist` el ID de la app.
 
 ## Pendiente
 

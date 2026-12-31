@@ -109,6 +109,17 @@ enum SheetRenderer {
             }
         }
 
+        // Recorrido de los huecos que se mueven; con una pista a la vista, también su sitio.
+        for h in s.holes {
+            guard let sway = h.sway else { continue }
+            ctx.stroke(line(r.px(sway.home - sway.by), r.px(sway.home + sway.by)), with: .color(p.quiet.opacity(0.35 * appear)),
+                       style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [2, 6]))
+            if v.hint != nil {
+                ctx.stroke(circle(r.px(sway.home), CGFloat(h.radius) * r.scale), with: .color(p.accent.opacity(0.6)),
+                           style: StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
+            }
+        }
+
         // 4. Huecos: se iluminan si la vista previa mete un punto en ellos.
         let glowing = Set(preview?.matches.map(\.hole.id) ?? [])
         for h in s.holes {
@@ -145,7 +156,7 @@ enum SheetRenderer {
                            style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [7, 7]))
             }
             ctx.stroke(circle(r.px(hint.grab), dotRadius + 6), with: .color(p.accent), lineWidth: 2)
-            ctx.stroke(circle(r.px(hint.to), CGFloat(Puzzle.holeRadius) * r.scale + 4), with: .color(p.accent), lineWidth: 2)
+            ctx.stroke(circle(r.px(hint.to), CGFloat(s.holes.first?.radius ?? Puzzle.holeRadius) * r.scale + 4), with: .color(p.accent), lineWidth: 2)
         }
 
         // 9. Dedo fantasma del tutorial.

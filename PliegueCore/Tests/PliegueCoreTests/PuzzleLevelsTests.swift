@@ -57,6 +57,37 @@ final class PuzzleLevelsTests: XCTestCase {
         }
     }
 
+    /// Los huecos con vaivén no salen de la hoja ni tocan puntos, manchas u otros huecos.
+    func testMovingHolesKeepClearOfEverything() {
+        for (i, level) in Puzzle.levels.enumerated() where !level.motions.isEmpty {
+            var state = engine.startPuzzle(level, index: i)
+            for _ in 0..<60 {
+                state = engine.tick(state, dtMs: 100)
+                for hole in state.holes where hole.sway != nil {
+                    let name = "hoja \(level.number)"
+                    XCTAssertTrue((0.085...0.915).contains(hole.pos.x) && (0.085...1.415).contains(hole.pos.y), name)
+                    for other in state.holes where other.id != hole.id {
+                        XCTAssertGreaterThan(hole.pos.distance(to: other.pos), hole.radius + other.radius - 0.005, name)
+                    }
+                    for dot in state.dots { XCTAssertGreaterThan(hole.pos.distance(to: dot.pos), hole.radius + 0.035, name) }
+                    for stain in state.stains { XCTAssertGreaterThan(hole.pos.distance(to: stain.pos), hole.radius + stain.radius - 0.005, name) }
+                }
+            }
+        }
+    }
+
+    /// El vaivén vuelve a su sitio cada período y un doblez fuera de tiempo no encaja.
+    func testMovingHoleNeedsTheRightMoment() throws {
+        let index = try XCTUnwrap(Puzzle.levels.firstIndex { !$0.motions.isEmpty })
+        let start = engine.startPuzzle(Puzzle.levels[index], index: index)
+        let hole = try XCTUnwrap(start.holes.first { $0.sway != nil })
+        let period = engine.config.swayPeriodMs
+        let far = try XCTUnwrap(engine.tick(start, dtMs: period / 4).holes.first { $0.id == hole.id })
+        XCTAssertGreaterThan(far.pos.distance(to: hole.pos), hole.radius * 2)
+        let back = try XCTUnwrap(engine.tick(start, dtMs: period).holes.first { $0.id == hole.id })
+        XCTAssertLessThan(back.pos.distance(to: hole.pos), 0.001)
+    }
+
     func testStainRejectsTheFoldAndItDoesNotCount() throws {
         let index = try XCTUnwrap(Puzzle.levels.firstIndex { !$0.stains.isEmpty })
         let start = engine.startPuzzle(Puzzle.levels[index], index: index)

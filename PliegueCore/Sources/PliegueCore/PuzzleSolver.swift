@@ -4,9 +4,15 @@ public enum PuzzleSolver {
     /// actual. Devuelve nil si ya no hay salida: hay que deshacer.
     public static func nextFold(_ state: GameState, limit: Int = 9) -> Fold? {
         guard state.puzzle != nil, state.phase == .playing else { return nil }
+        // Se calcula con cada hueco en su sitio, por donde todos pasan a la vez.
+        let holes = state.holes.map { hole in
+            var still = hole
+            still.pos = hole.home
+            return still
+        }
         var search = Search(stains: state.stains)
         for depth in 1...limit {
-            if let fold = search.fold(dots: state.dots, holes: state.holes, depth: depth) { return fold }
+            if let fold = search.fold(dots: state.dots, holes: holes, depth: depth) { return fold }
         }
         return nil
     }

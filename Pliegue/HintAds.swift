@@ -3,15 +3,15 @@ import Foundation
 import GoogleMobileAds
 import UserMessagingPlatform
 
-/// Claves de AdMob. Las de ahora son las públicas de prueba de Google: enseñan anuncios de mentira y
-/// no pagan. Antes de publicar hay que poner la del bloque propio aquí y la de la app en
-/// `Pliegue-Info.plist` (GADApplicationIdentifier).
+/// Claves de AdMob. Mientras `production` sea nil, el botón de pista no aparece en la versión publicada.
+/// Al tener la cuenta, hay que poner aquí la del bloque propio y en `Pliegue-Info.plist`
+/// (GADApplicationIdentifier) la de la app, que ahora es la pública de prueba de Google.
 private enum AdKeys {
     static let test = "ca-app-pub-3940256099942544/1712485313"
-    static let production = test
+    static let production: String? = nil
 
     /// En desarrollo siempre se usan anuncios de prueba, para que Google no sancione la cuenta.
-    static var hintUnit: String {
+    static var hintUnit: String? {
         #if DEBUG
         return test
         #else
@@ -38,14 +38,17 @@ final class HintAds: NSObject, FullScreenContentDelegate {
     private var earned = false
     private var waiting: CheckedContinuation<VideoOutcome, Never>?
 
+    /// Falso en la versión publicada mientras no haya claves propias.
+    nonisolated static var isAvailable: Bool { AdKeys.hintUnit != nil }
+
     /// Verdadero si alguna vez pidió un video. Solo entonces Ajustes consulta los permisos.
     var used: Bool { UserDefaults.standard.bool(forKey: Self.usedKey) }
 
     /// `stillWanted` se consulta con el video ya cargado: si el jugador siguió jugando o salió, no se enseña.
     func watch(_ stillWanted: @MainActor () -> Bool) async -> VideoOutcome {
-        guard waiting == nil, await prepare() else { return .unavailable }
+        guard waiting == nil, let unit = AdKeys.hintUnit, await prepare() else { return .unavailable }
         do {
-            let loaded = try await RewardedAd.load(with: AdKeys.hintUnit, request: Request())
+            let loaded = try await RewardedAd.load(with: unit, request: Request())
             guard stillWanted() else { return .skipped }
             loaded.fullScreenContentDelegate = self
             ad = loaded

@@ -208,7 +208,8 @@ final class GameModel {
         // Los contadores siguen subiendo para que la vista no repita animaciones viejas.
         restored.foldCount = current.foldCount
         restored.layoutId = current.layoutId + 1
-        apply(restored)
+        // El vaivén de los huecos no retrocede al deshacer.
+        apply(engine.withClock(restored, elapsedMs: current.elapsedMs))
     }
 
     func pause() {
@@ -272,7 +273,7 @@ final class GameModel {
         if let old, old.foldCount != next.foldCount { foldTime = now }
         state = next
 
-        if next.phase == .playing && next.puzzle == nil { startLoop() } else { stopLoop() }
+        if next.phase == .playing && (next.puzzle == nil || next.hasMovingHoles) { startLoop() } else { stopLoop() }
         if let old, old.phase != .finished, next.phase == .finished { onFinished(next) }
     }
 

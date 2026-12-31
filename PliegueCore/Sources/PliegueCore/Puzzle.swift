@@ -1,3 +1,10 @@
+/// Vaivén de un hueco: va y viene en línea recta, `by` a cada lado de su sitio.
+public struct HoleMotion {
+    /// Posición del hueco en `PuzzleLevel.holes`.
+    public let hole: Int
+    public let by: Vec2
+}
+
 /// Una hoja del modo Puzle, en unidades de hoja con proporción `Puzzle.aspect`.
 public struct PuzzleLevel {
     public let number: Int
@@ -8,6 +15,11 @@ public struct PuzzleLevel {
     public let dots: [Vec2]
     public let holes: [Vec2]
     public let stains: [Vec2]
+    /// Más pequeño en las hojas de precisión.
+    public var holeRadius: Float = Puzzle.holeRadius
+    /// Huecos que se mueven. Todos van al mismo ritmo y pasan por su sitio a la vez, así que siempre
+    /// hay un momento en que la hoja se resuelve en `par` dobleces.
+    public var motions: [HoleMotion] = []
 }
 
 /// Un tramo de hojas seguidas. `range` apunta a `Puzzle.levels`, porque las estrellas se guardan por

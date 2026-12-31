@@ -1,5 +1,6 @@
 /// Capítulo 3: doce hojas de cuatro o cinco dobleces, con siete a nueve puntos y hasta tres manchas.
 /// Elegir siempre el doblez que más puntos encaja no da tres estrellas en ninguna.
+/// En algunas se mueve un hueco o dos, y en otras los huecos son más pequeños.
 /// Cada `par` es el mínimo de dobleces; `PuzzleLevelsTests` lo vuelve a comprobar.
 enum Chapter3 {
     static let levels: [PuzzleLevel] = [
@@ -19,7 +20,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.725, 1.093), Vec2(0.827, 0.785), Vec2(0.629, 0.670), Vec2(0.286, 0.321), Vec2(0.770, 0.188), Vec2(0.567, 0.308), Vec2(0.162, 1.385)],
             holes: [Vec2(0.498, 1.213), Vec2(0.186, 1.125), Vec2(0.202, 0.896), Vec2(0.404, 1.009), Vec2(0.904, 0.974), Vec2(0.894, 0.454), Vec2(0.771, 1.341)],
-            stains: [Vec2(0.106, 0.417), Vec2(0.673, 0.928)]
+            stains: [Vec2(0.106, 0.417), Vec2(0.673, 0.928)],
+            motions: [HoleMotion(hole: 5, by: Vec2(0.009, 0.210))]
         ),
         PuzzleLevel(
             number: 27,
@@ -28,7 +30,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.902, 0.343), Vec2(0.884, 0.560), Vec2(0.616, 1.009), Vec2(0.186, 1.065), Vec2(0.168, 0.831), Vec2(0.350, 1.209), Vec2(0.830, 0.135), Vec2(0.842, 1.409)],
             holes: [Vec2(0.317, 0.610), Vec2(0.492, 0.739), Vec2(0.725, 0.783), Vec2(0.503, 0.411), Vec2(0.143, 0.491), Vec2(0.267, 0.090), Vec2(0.579, 0.126), Vec2(0.473, 1.395)],
-            stains: [Vec2(0.126, 0.257)]
+            stains: [Vec2(0.126, 0.257)],
+            holeRadius: 0.060
         ),
         PuzzleLevel(
             number: 28,
@@ -37,7 +40,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.502, 0.747), Vec2(0.350, 0.513), Vec2(0.152, 0.395), Vec2(0.693, 0.870), Vec2(0.677, 1.290), Vec2(0.424, 1.195), Vec2(0.583, 1.071), Vec2(0.116, 0.627)],
             holes: [Vec2(0.706, 0.610), Vec2(0.548, 0.381), Vec2(0.514, 0.153), Vec2(0.168, 0.930), Vec2(0.279, 1.336), Vec2(0.891, 1.343), Vec2(0.832, 1.150), Vec2(0.091, 1.180)],
-            stains: [Vec2(0.858, 0.922), Vec2(0.742, 0.208)]
+            stains: [Vec2(0.858, 0.922), Vec2(0.742, 0.208)],
+            motions: [HoleMotion(hole: 1, by: Vec2(0.208, 0.026)), HoleMotion(hole: 0, by: Vec2(0.198, 0.025))]
         ),
         PuzzleLevel(
             number: 29,
@@ -55,7 +59,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.344, 0.777), Vec2(0.576, 1.345), Vec2(0.334, 0.429), Vec2(0.590, 0.407), Vec2(0.837, 0.913), Vec2(0.732, 0.577), Vec2(0.261, 1.409), Vec2(0.148, 1.192), Vec2(0.671, 0.773)],
             holes: [Vec2(0.902, 0.694), Vec2(0.845, 1.305), Vec2(0.811, 0.358), Vec2(0.122, 0.805), Vec2(0.581, 1.131), Vec2(0.266, 0.972), Vec2(0.906, 0.103), Vec2(0.665, 0.145), Vec2(0.460, 0.217)],
-            stains: [Vec2(0.455, 0.553), Vec2(0.469, 0.944)]
+            stains: [Vec2(0.455, 0.553), Vec2(0.469, 0.944)],
+            motions: [HoleMotion(hole: 4, by: Vec2(-0.205, 0.047)), HoleMotion(hole: 3, by: Vec2(-0.029, 0.168))]
         ),
         PuzzleLevel(
             number: 31,
@@ -64,7 +69,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.532, 1.175), Vec2(0.236, 1.013), Vec2(0.526, 0.959), Vec2(0.817, 1.176), Vec2(0.820, 0.223), Vec2(0.681, 0.399), Vec2(0.873, 0.549), Vec2(0.504, 0.299)],
             holes: [Vec2(0.807, 0.870), Vec2(0.616, 0.592), Vec2(0.326, 0.512), Vec2(0.357, 0.151), Vec2(0.114, 0.099), Vec2(0.185, 0.312), Vec2(0.644, 1.362), Vec2(0.199, 1.383)],
-            stains: [Vec2(0.140, 0.891), Vec2(0.402, 1.390)]
+            stains: [Vec2(0.140, 0.891), Vec2(0.402, 1.390)],
+            holeRadius: 0.060
         ),
         PuzzleLevel(
             number: 32,
@@ -82,7 +88,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.582, 0.171), Vec2(0.212, 0.405), Vec2(0.586, 0.520), Vec2(0.343, 0.157), Vec2(0.902, 0.476), Vec2(0.909, 0.996), Vec2(0.711, 0.846), Vec2(0.890, 1.206)],
             holes: [Vec2(0.818, 0.278), Vec2(0.886, 0.711), Vec2(0.518, 0.921), Vec2(0.169, 1.183), Vec2(0.164, 0.879), Vec2(0.597, 1.166), Vec2(0.370, 1.173), Vec2(0.723, 1.367)],
-            stains: [Vec2(0.372, 0.637), Vec2(0.512, 1.377), Vec2(0.198, 0.236)]
+            stains: [Vec2(0.372, 0.637), Vec2(0.512, 1.377), Vec2(0.198, 0.236)],
+            motions: [HoleMotion(hole: 2, by: Vec2(0.183, 0.103)), HoleMotion(hole: 0, by: Vec2(-0.084, 0.181))]
         ),
         PuzzleLevel(
             number: 34,
@@ -91,7 +98,8 @@ enum Chapter3 {
             par: 4,
             dots: [Vec2(0.563, 0.444), Vec2(0.206, 0.399), Vec2(0.379, 0.529), Vec2(0.651, 0.184), Vec2(0.378, 0.294), Vec2(0.635, 1.309), Vec2(0.891, 1.057), Vec2(0.878, 0.095), Vec2(0.823, 1.390)],
             holes: [Vec2(0.681, 0.893), Vec2(0.393, 1.108), Vec2(0.479, 0.910), Vec2(0.862, 0.324), Vec2(0.868, 0.618), Vec2(0.273, 0.841), Vec2(0.582, 0.657), Vec2(0.225, 0.094), Vec2(0.276, 1.389)],
-            stains: [Vec2(0.209, 1.056), Vec2(0.595, 1.114), Vec2(0.464, 1.309)]
+            stains: [Vec2(0.209, 1.056), Vec2(0.595, 1.114), Vec2(0.464, 1.309)],
+            holeRadius: 0.060
         ),
         PuzzleLevel(
             number: 35,
@@ -109,7 +117,8 @@ enum Chapter3 {
             par: 5,
             dots: [Vec2(0.668, 0.771), Vec2(0.563, 1.198), Vec2(0.153, 0.118), Vec2(0.172, 0.343), Vec2(0.684, 0.518), Vec2(0.880, 0.145), Vec2(0.129, 0.879), Vec2(0.487, 0.609), Vec2(0.898, 0.757)],
             holes: [Vec2(0.291, 0.665), Vec2(0.159, 1.085), Vec2(0.461, 0.114), Vec2(0.448, 0.339), Vec2(0.380, 0.962), Vec2(0.104, 1.280), Vec2(0.467, 1.401), Vec2(0.860, 1.185), Vec2(0.884, 1.390)],
-            stains: [Vec2(0.786, 0.953), Vec2(0.655, 1.366)]
+            stains: [Vec2(0.786, 0.953), Vec2(0.655, 1.366)],
+            motions: [HoleMotion(hole: 3, by: Vec2(-0.185, 0.100)), HoleMotion(hole: 0, by: Vec2(0.182, 0.105))]
         ),
     ]
 }

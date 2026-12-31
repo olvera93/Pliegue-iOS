@@ -14,6 +14,8 @@ public struct GameConfig: Equatable {
     public var perfectRatio: Float = 0.35
     public var idleRenewMs: Int64 = 8_000
     public var maxCreases: Int = 40
+    /// Lo que tarda un hueco del modo Puzle en ir y volver.
+    public var swayPeriodMs: Int64 = 6_000
     public var stages: [Stage] = [
         Stage(startMs: 0, minDots: 1, maxDots: 1, holeRadius: 0.095, stains: 0, drift: 0),
         Stage(startMs: 10_000, minDots: 2, maxDots: 2, holeRadius: 0.088, stains: 0, drift: 0),
