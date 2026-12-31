@@ -5,12 +5,22 @@ struct SettingsView: View {
     let onBack: () -> Void
     @Environment(\.palette) private var p
     @State private var confirmReset = false
+    @State private var name = ""
 
     var body: some View {
         let store = model.store
         VStack(alignment: .leading, spacing: 0) {
             Text("Ajustes").font(.display(44)).foregroundStyle(p.ink).padding(.top, 24)
             VStack(spacing: 0) {
+                HStack {
+                    Text("Tu nombre").font(.text(18)).foregroundStyle(p.ink)
+                    TextField("Tu nombre", text: $name)
+                        .font(.text(18)).foregroundStyle(p.ink)
+                        .multilineTextAlignment(.trailing)
+                        .textContentType(.givenName)
+                        .submitLabel(.done)
+                }
+                .padding(.vertical, 14)
                 Toggle(isOn: Binding(get: { store.soundOn }, set: { store.setSound($0) })) {
                     Text("Sonido").font(.text(18)).foregroundStyle(p.ink)
                 }
@@ -33,6 +43,9 @@ struct SettingsView: View {
             .frame(maxWidth: .infinity)
         }
         .padding(24)
+        .onAppear { name = store.playerName }
+        // Se guarda al salir, para no recortar los espacios mientras se escribe.
+        .onDisappear { if name != store.playerName { store.setPlayerName(name) } }
         .confirmationDialog("¿Borrar el récord, las medallas y las estrellas?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Borrar", role: .destructive) { store.resetProgress() }
             Button("Cancelar", role: .cancel) {}

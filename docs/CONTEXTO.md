@@ -60,7 +60,7 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 - Un doblez que lleva un punto a una mancha se **rechaza entero** y no cuenta. La mancha se marca en rojo durante el arrastre.
 - Deshacer y Reiniciar siempre disponibles. Cada hoja se desbloquea al resolver la anterior.
 - **Capítulo 1 · Papel:** 12 hojas en `app/src/main/java/com/pliegue/game/puzzle/Chapter1.kt`, todas con proporción 1,5 y huecos de radio 0,085.
-- **Capítulo 2 · Cartón (por ahora solo en iOS):** 12 hojas más, de dos a cuatro dobleces, en `PliegueCore/Sources/PliegueCore/Chapter2.swift`. Van a continuación en `Puzzle.levels`: las estrellas se guardan por posición, así que los capítulos nuevos se añaden siempre al final.
+- **Capítulos 2 · Cartón y 3 · Seda (por ahora solo en iOS):** 12 hojas cada uno en `Chapter2.swift` (tres o cuatro dobleces) y `Chapter3.swift` (cuatro o cinco). Se eligieron por dificultad: doblar siempre lo que más puntos encaja casi nunca da tres estrellas. Van a continuación en `Puzzle.levels`: las estrellas se guardan por posición, así que los capítulos nuevos se añaden siempre al final.
 - Los niveles se generaron con `tools/niveles/generar.py` y se verificaron con un resolvedor. Un doblez útil siempre lleva un punto exactamente a un hueco, así que basta probar el pliegue de cada pareja (punto, hueco).
 - `PuzzleLevelsTest` repite esa comprobación con el motor real.
 
@@ -105,7 +105,7 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 
 1. Compilar y probar en un teléfono real; ajustar la sensación del doblez (precisión, radios y animaciones).
 2. Comprobar si las hojas 9 a 12 del Puzle son justas o demasiado difíciles.
-3. Capítulo 2 del Puzle: hecho en iOS; falta probarlo en un iPhone y llevarlo a Android.
+3. Capítulos 2 y 3 del Puzle: hechos en iOS; falta probarlos en un iPhone y llevarlos a Android.
 4. Ideas aprobadas para después: dificultades desbloqueables (Papel, Cartón y Seda), modo Zen, colores de papel desbloqueables y compartir la hoja recuerdo como imagen.
 5. Google Play no es una opción (cuenta cerrada). Opciones para Android: itch.io, otras tiendas de Android o descarga directa del APK.
 6. iOS: compilar en Xcode, probar en un iPhone y preparar la App Store (Apple Developer Program, ficha y privacidad).

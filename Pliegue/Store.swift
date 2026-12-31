@@ -28,6 +28,8 @@ final class Store {
         static let sound = "sound_on"
         static let haptics = "haptics_on"
         static let tutorial = "tutorial_done"
+        static let playerName = "player_name"
+        static let nameAsked = "name_asked"
         static let puzzleStars = "puzzle_stars_c1"
     }
 
@@ -39,6 +41,10 @@ final class Store {
     private(set) var soundOn: Bool
     private(set) var hapticsOn: Bool
     private(set) var tutorialDone: Bool
+    /// Nombre para las felicitaciones. Vacío si el jugador no quiso ponerlo.
+    private(set) var playerName: String
+    /// Verdadero cuando ya se ofreció poner el nombre, para no insistir.
+    private(set) var nameAsked: Bool
     private(set) var puzzleStars: [Int]
 
     init() {
@@ -51,6 +57,8 @@ final class Store {
         soundOn = d.object(forKey: Key.sound) as? Bool ?? true
         hapticsOn = d.object(forKey: Key.haptics) as? Bool ?? true
         tutorialDone = d.bool(forKey: Key.tutorial)
+        playerName = d.string(forKey: Key.playerName) ?? ""
+        nameAsked = d.bool(forKey: Key.nameAsked)
         puzzleStars = d.array(forKey: Key.puzzleStars) as? [Int] ?? []
     }
 
@@ -97,7 +105,19 @@ final class Store {
         save()
     }
 
-    /// Borra récords y progreso, pero conserva los ajustes de sonido y vibración.
+    /// Guarda el nombre sin espacios sobrantes y con un largo que cabe en pantalla.
+    func setPlayerName(_ name: String) {
+        playerName = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(20))
+        nameAsked = true
+        save()
+    }
+
+    func skipName() {
+        nameAsked = true
+        save()
+    }
+
+    /// Borra récords y progreso, pero conserva el nombre y los ajustes de sonido y vibración.
     func resetProgress() {
         bestScore = 0
         dailyDate = ""
@@ -118,6 +138,8 @@ final class Store {
         defaults.set(soundOn, forKey: Key.sound)
         defaults.set(hapticsOn, forKey: Key.haptics)
         defaults.set(tutorialDone, forKey: Key.tutorial)
+        defaults.set(playerName, forKey: Key.playerName)
+        defaults.set(nameAsked, forKey: Key.nameAsked)
         defaults.set(puzzleStars, forKey: Key.puzzleStars)
     }
 }

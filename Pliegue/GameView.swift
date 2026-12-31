@@ -144,7 +144,7 @@ struct GameView: View {
                 Group {
                     if let puzzle = state.puzzle, let level = model.level(for: state) {
                         PuzzleResultView(
-                            level: level, progress: puzzle, improved: model.puzzleRecord?.improved == true,
+                            store: model.store, level: level, progress: puzzle,
                             endsChapter: Puzzle.endsChapter(puzzle.levelIndex),
                             hasNext: puzzle.levelIndex < Puzzle.levels.count - 1,
                             onNext: { if !model.nextPuzzleLevel() { onExit() } },
@@ -152,7 +152,7 @@ struct GameView: View {
                             onLevels: onExit
                         )
                     } else {
-                        ResultView(state: state, result: model.result, onAgain: model.restart, onHome: onExit)
+                        ResultView(store: model.store, state: state, result: model.result, onAgain: model.restart, onHome: onExit)
                     }
                 }
                 .transition(.opacity)
@@ -259,6 +259,7 @@ private struct Overlay<Content: View>: View {
 }
 
 private struct ResultView: View {
+    let store: Store
     let state: GameState
     let result: RecordResult?
     let onAgain: () -> Void
@@ -269,6 +270,9 @@ private struct ResultView: View {
         // Translúcida: detrás queda la hoja con todas las marcas de pliegue de la partida.
         Overlay(opacity: 0.86) {
             VStack(spacing: 0) {
+                if result?.newBest == true || Medal.forScore(state.score) != nil {
+                    Praise(store: store, perfect: false).padding(.bottom, 12)
+                }
                 if result?.newBest == true {
                     (state.daily ? Text("MEJOR DEL DÍA") : Text("NUEVO RÉCORD"))
                         .font(.text(14, .semibold)).tracking(3).foregroundStyle(p.accent)
@@ -312,9 +316,9 @@ private struct ResultView: View {
 }
 
 private struct PuzzleResultView: View {
+    let store: Store
     let level: PuzzleLevel
     let progress: PuzzleProgress
-    let improved: Bool
     let endsChapter: Bool
     let hasNext: Bool
     let onNext: () -> Void
@@ -325,6 +329,7 @@ private struct PuzzleResultView: View {
     var body: some View {
         Overlay(opacity: 0.88) {
             VStack(spacing: 0) {
+                Praise(store: store, perfect: progress.stars == 3).padding(.bottom, 12)
                 Text("Puzle \(level.number) resuelto").font(.text(15, .medium)).foregroundStyle(p.quiet)
                 Text(loc(level.title)).font(.display(44)).foregroundStyle(p.ink).multilineTextAlignment(.center)
                 StarRow(filled: progress.stars, size: 44, spacing: 14).padding(.top, 24)
@@ -335,8 +340,6 @@ private struct PuzzleResultView: View {
                 if progress.stars < 3 {
                     (level.par == 1 ? Text("Se puede en \(level.par) doblez") : Text("Se puede en \(level.par) dobleces"))
                         .font(.text(15, .medium)).foregroundStyle(p.accent)
-                } else if improved {
-                    Text("¡Perfecto!").font(.text(15, .medium)).foregroundStyle(p.accent)
                 }
                 VStack(spacing: 16) {
                     if endsChapter {

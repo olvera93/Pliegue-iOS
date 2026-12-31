@@ -22,10 +22,11 @@ public enum Puzzle {
     public static let aspect: Float = 1.5
     public static let holeRadius: Float = 0.085
 
-    public static let levels: [PuzzleLevel] = Chapter1.levels + Chapter2.levels
+    public static let levels: [PuzzleLevel] = Chapter1.levels + Chapter2.levels + Chapter3.levels
     public static let chapters: [PuzzleChapter] = [
-        PuzzleChapter(name: "Capítulo 1 · Papel", range: 0..<Chapter1.levels.count),
-        PuzzleChapter(name: "Capítulo 2 · Cartón", range: Chapter1.levels.count..<levels.count),
+        PuzzleChapter(name: "Capítulo 1 · Papel", range: 0..<12),
+        PuzzleChapter(name: "Capítulo 2 · Cartón", range: 12..<24),
+        PuzzleChapter(name: "Capítulo 3 · Seda", range: 24..<36),
     ]
     public static var maxStars: Int { levels.count * 3 }
 

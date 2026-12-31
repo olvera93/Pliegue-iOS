@@ -104,6 +104,39 @@ func loc(_ key: String) -> String {
     NSLocalizedString(key, comment: "")
 }
 
+/// «¡Bien hecho, Ana!», o «¡Bien hecho!» si no hay nombre.
+func praiseText(perfect: Bool, name: String) -> String {
+    if name.isEmpty { return perfect ? String(localized: "¡Perfecto!") : String(localized: "¡Bien hecho!") }
+    return perfect ? String(localized: "¡Perfecto, \(name)!") : String(localized: "¡Bien hecho, \(name)!")
+}
+
+/// Felicitación con el nombre del jugador. La primera vez ofrece ponerlo; si dice que no, no insiste.
+struct Praise: View {
+    let store: Store
+    let perfect: Bool
+    @State private var asking = false
+    @State private var draft = ""
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(verbatim: praiseText(perfect: perfect, name: store.playerName))
+                .font(.text(22, .semibold)).foregroundStyle(p.accent)
+                .lineLimit(1).minimumScaleFactor(0.6)
+            if store.playerName.isEmpty && !store.nameAsked {
+                QuietButton(title: "¿Cómo te llamas?") { asking = true }
+            }
+        }
+        .alert("¿Cómo te llamas?", isPresented: $asking) {
+            TextField("Tu nombre", text: $draft).textContentType(.givenName)
+            Button("Guardar") { store.setPlayerName(draft) }
+            Button("Ahora no", role: .cancel) { store.skipName() }
+        } message: {
+            Text("Aparece cuando resuelves una hoja. Se guarda solo en tu iPhone.")
+        }
+    }
+}
+
 /// «Medalla de bronce», «Bronze medal», «Médaille de bronze»…
 func medalText(_ medal: Medal) -> String {
     switch medal {

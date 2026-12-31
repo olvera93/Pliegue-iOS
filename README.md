@@ -1,6 +1,6 @@
 # Pliegue para iOS
 
-Versión en SwiftUI del mismo juego que la app de Android ([olvera93/Pliegue](https://github.com/olvera93/Pliegue)): partida de 45 s, Reto diario con regla del día y modo Puzle con 24 hojas en dos capítulos.
+Versión en SwiftUI del mismo juego que la app de Android ([olvera93/Pliegue](https://github.com/olvera93/Pliegue)): partida de 45 s, Reto diario con regla del día y modo Puzle con 36 hojas en tres capítulos.
 
 ## Abrirlo
 
@@ -17,7 +17,7 @@ El proyecto usa una carpeta sincronizada: cualquier archivo que añadas dentro d
 ├── Pliegue.xcodeproj
 ├── PliegueCore/        Paquete Swift con las reglas, sin UIKit ni SwiftUI
 │   ├── Sources/PliegueCore/   Vec2, FoldMath, FoldResolver, SheetGenerator, Scoring,
-│   │                          GameEngine, Daily, Puzzle, Chapter1 y Chapter2 (12 hojas cada uno)
+│   │                          GameEngine, Daily, Puzzle, Chapter1 a Chapter3 (12 hojas cada uno)
 │   └── Tests/PliegueCoreTests/
 └── Pliegue/            App en SwiftUI
     ├── PliegueApp.swift      entrada y navegación entre pantallas
