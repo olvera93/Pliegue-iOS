@@ -149,6 +149,22 @@
         }
       }
     },
+    "Ahora no hay video disponible. Prueba más tarde.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No video available right now. Try again later."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune vidéo disponible pour l’instant. Réessaie plus tard."
+          }
+        }
+      }
+    },
     "Ajustes": {
       "localizations": {
         "en": {
@@ -277,6 +293,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cherche les points qui partagent un pli"
+          }
+        }
+      }
+    },
+    "Buscando una pista…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for a hint…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche d’un indice…"
           }
         }
       }
@@ -1595,18 +1627,18 @@
         }
       }
     },
-    "Pista": {
+    "Pista (ver video)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hint"
+            "value": "Hint (watch video)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indice"
+            "value": "Indice (voir une vidéo)"
           }
         }
       }
@@ -1692,6 +1724,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Première tache"
+          }
+        }
+      }
+    },
+    "Privacidad de los anuncios": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad privacy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité des publicités"
           }
         }
       }

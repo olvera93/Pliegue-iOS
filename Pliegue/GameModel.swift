@@ -33,6 +33,16 @@ struct Today {
     }
 }
 
+enum HintStatus {
+    case none
+    /// Buscando el doblez o cargando el video.
+    case loading
+    /// Desde aquí no hay solución: hay que deshacer.
+    case deadEnd
+    /// No se pudo mostrar el video.
+    case unavailable
+}
+
 /// Recibe los fotogramas de CADisplayLink sin que el enlace retenga al modelo.
 private final class DisplayLinkProxy: NSObject {
     var onFrame: ((CFTimeInterval) -> Void)?
@@ -52,9 +62,9 @@ final class GameModel {
 
     /// Doblez que propone la pista. Se borra en cuanto cambia la hoja.
     private(set) var hint: Fold?
-    private(set) var searchingHint = false
-    /// La pista no encontró salida desde aquí: hay que deshacer.
-    private(set) var hintDeadEnd = false
+    private(set) var hintStatus = HintStatus.none
+    /// Enseña el video voluntario y dice si se ganó la pista.
+    @ObservationIgnored var watchVideo: (_ stillWanted: @MainActor () -> Bool) async -> VideoOutcome = { _ in .unavailable }
 
     // Momentos de cada cambio, para que la vista calcule las animaciones a partir del reloj.
     private(set) var foldTime: TimeInterval = 0
@@ -213,26 +223,39 @@ final class GameModel {
 
     // MARK: - Pista
 
-    /// Busca el siguiente doblez fuera del hilo principal, porque las hojas grandes tardan un momento.
-    /// Cuando haya cuenta de anuncios, el video voluntario se muestra antes de llamar a esta función.
+    /// Primero busca el doblez, fuera del hilo principal porque las hojas grandes tardan un momento.
+    /// Si no hay salida, lo dice sin video: nadie ve un anuncio para que le pidan deshacer.
     func requestHint() {
-        guard let s = state, s.puzzle != nil, s.phase == .playing, hint == nil, !searchingHint else { return }
-        searchingHint = true
+        guard let s = state, s.puzzle != nil, s.phase == .playing, hintStatus != .loading, hint == nil else { return }
+        hintStatus = .loading
         Task { @MainActor [weak self] in
             let fold = await Task.detached(priority: .userInitiated) { PuzzleSolver.nextFold(s) }.value
-            guard let self, self.searchingHint, let now = self.state,
-                  now.foldCount == s.foldCount, now.layoutId == s.layoutId,
-                  now.puzzle?.levelIndex == s.puzzle?.levelIndex else { return }
-            self.searchingHint = false
-            self.hint = fold
-            self.hintDeadEnd = fold == nil
+            guard let self, self.isWaitingHint(from: s) else { return }
+            guard let fold else {
+                self.hintStatus = .deadEnd
+                return
+            }
+            let outcome = await self.watchVideo { self.isWaitingHint(from: s) }
+            guard self.isWaitingHint(from: s) else { return }
+            switch outcome {
+            case .earned:
+                self.hintStatus = .none
+                self.hint = fold
+            case .skipped: self.hintStatus = .none
+            case .unavailable: self.hintStatus = .unavailable
+            }
         }
+    }
+
+    /// La pista solo vale si la hoja sigue igual que cuando se pidió.
+    private func isWaitingHint(from s: GameState) -> Bool {
+        guard hintStatus == .loading, let now = state else { return false }
+        return now.foldCount == s.foldCount && now.layoutId == s.layoutId && now.puzzle?.levelIndex == s.puzzle?.levelIndex
     }
 
     private func clearHint() {
         hint = nil
-        searchingHint = false
-        hintDeadEnd = false
+        hintStatus = .none
     }
 
     // MARK: - Estado y bucle

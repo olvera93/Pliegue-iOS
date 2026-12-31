@@ -124,7 +124,7 @@ struct GameView: View {
 
     @ViewBuilder
     private func hintButtons(_ state: GameState) -> some View {
-        QuietButton(title: "Pista", enabled: state.phase == .playing && model.hint == nil && !model.searchingHint, action: model.requestHint)
+        QuietButton(title: "Pista (ver video)", enabled: state.phase == .playing && model.hint == nil && model.hintStatus != .loading, action: model.requestHint)
         QuietButton(title: "Deshacer", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
     }
 
@@ -136,7 +136,12 @@ struct GameView: View {
 
     private func puzzleMessage(_ state: GameState, _ level: PuzzleLevel) -> String {
         if model.hint != nil { return String(localized: "Dobla por la línea punteada") }
-        if model.hintDeadEnd { return String(localized: "Desde aquí no hay salida: deshaz un doblez") }
+        switch model.hintStatus {
+        case .loading: return String(localized: "Buscando una pista…")
+        case .deadEnd: return String(localized: "Desde aquí no hay salida: deshaz un doblez")
+        case .unavailable: return String(localized: "Ahora no hay video disponible. Prueba más tarde.")
+        case .none: break
+        }
         if state.lastOutcome?.stained == true { return String(localized: "Una mancha bloquea ese doblez") }
         return loc(level.hint)
     }

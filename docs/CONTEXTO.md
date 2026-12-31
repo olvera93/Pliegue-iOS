@@ -101,6 +101,12 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 - **La interfaz de Android no se compiló** en el entorno donde se escribió, porque no había SDK de Android: está revisada a mano. El primer paso al abrir el proyecto es compilar y corregir lo que marque Android Studio.
 - **La versión iOS no se compiló** (no había compilador de Swift): ni la app ni el paquete. Está revisada a mano; hay que abrirla en Xcode, compilar y ejecutar `swift test` en `ios/PliegueCore`.
 
+## Anuncios (iOS)
+
+- Un único anuncio, voluntario: un video de AdMob a cambio de una pista en el modo Puzle. Nada de Google se conecta hasta que el jugador lo pide.
+- La pista se busca antes del video. Si no hay salida, se avisa sin video.
+- `HintAds.swift` y `Pliegue-Info.plist` llevan claves de **prueba**. Hay que cambiarlas por las propias antes de publicar.
+
 ## Pendiente
 
 1. Compilar y probar en un teléfono real; ajustar la sensación del doblez (precisión, radios y animaciones).

@@ -1,0 +1,29 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSUserTrackingUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se usa para elegir los anuncios que ves si pides una pista. Puedes decir que no y la pista funciona igual."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only used to choose the ads you see when you ask for a hint. You can say no and hints still work."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sert uniquement à choisir les publicités que tu vois quand tu demandes un indice. Tu peux refuser et l’indice fonctionne quand même."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
