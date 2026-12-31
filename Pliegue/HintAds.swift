@@ -3,12 +3,11 @@ import Foundation
 import GoogleMobileAds
 import UserMessagingPlatform
 
-/// Claves de AdMob. Mientras `production` sea nil, el botón de pista no aparece en la versión publicada.
-/// Al tener la cuenta, hay que poner aquí la del bloque propio y en `Pliegue-Info.plist`
-/// (GADApplicationIdentifier) la de la app, que ahora es la pública de prueba de Google.
+/// Bloque de anuncios de AdMob. El ID de la app está en `Pliegue-Info.plist` (GADApplicationIdentifier).
+/// Si `production` es nil, el botón de pista no aparece en la versión publicada.
 private enum AdKeys {
     static let test = "ca-app-pub-3940256099942544/1712485313"
-    static let production: String? = nil
+    static let production: String? = "ca-app-pub-4638445897269340/1240858920"
 
     /// En desarrollo siempre se usan anuncios de prueba, para que Google no sancione la cuenta.
     static var hintUnit: String? {
@@ -38,7 +37,7 @@ final class HintAds: NSObject, FullScreenContentDelegate {
     private var earned = false
     private var waiting: CheckedContinuation<VideoOutcome, Never>?
 
-    /// Falso en la versión publicada mientras no haya claves propias.
+    /// Falso en la versión publicada si no hay bloque propio.
     nonisolated static var isAvailable: Bool { AdKeys.hintUnit != nil }
 
     /// Verdadero si alguna vez pidió un video. Solo entonces Ajustes consulta los permisos.

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-4638445897269340~7306117551</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Solo se usa para elegir los anuncios que ves si pides una pista. Puedes decir que no y la pista funciona igual.</string>
 	<key>SKAdNetworkItems</key>

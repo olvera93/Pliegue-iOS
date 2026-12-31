@@ -106,7 +106,8 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 
 - Un único anuncio, voluntario: un video de AdMob a cambio de una pista en el modo Puzle. Nada de Google se conecta hasta que el jugador lo pide.
 - La pista se busca antes del video. Si no hay salida, se avisa sin video.
-- Mientras `AdKeys.production` sea nil en `HintAds.swift`, el botón de pista solo sale en desarrollo, con anuncios de prueba. Para activarlo hay que poner ahí el bloque propio y en `Pliegue-Info.plist` el ID de la app.
+- `HintAds.swift` tiene el bloque propio y `Pliegue-Info.plist` el ID de la app. En desarrollo siempre salen anuncios de prueba; nunca hay que tocar los anuncios reales propios. Poner `AdKeys.production` en nil esconde el botón en la versión publicada.
+- AdMob exige un `app-ads.txt` en la raíz del dominio que figure como Marketing URL en la App Store.
 
 ## Pendiente
 
