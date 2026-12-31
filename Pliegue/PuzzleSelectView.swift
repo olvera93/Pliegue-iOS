@@ -13,7 +13,12 @@ struct PuzzleSelectView: View {
         let store = model.store
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Puzles").font(.display(44)).foregroundStyle(p.ink).padding(.top, 16)
+                HStack {
+                    Text("Puzles").font(.display(44)).foregroundStyle(p.ink)
+                    Spacer()
+                    SmallButton(title: "Inicio", icon: "house.fill", action: onBack)
+                }
+                .padding(.top, 16)
                 HStack(spacing: 8) {
                     StarRow(filled: 1, total: 1, size: 16)
                     Text("\(store.totalStars) de \(Puzzle.maxStars)").font(.text(15)).foregroundStyle(p.ink)
@@ -33,8 +38,8 @@ struct PuzzleSelectView: View {
                     }
                     .padding(.top, 12)
                 }
-                QuietButton(title: "Volver", action: onBack)
-                    .frame(maxWidth: .infinity).padding(.top, 8)
+                SmallButton(title: "Inicio", icon: "house.fill", action: onBack)
+                    .frame(maxWidth: .infinity).padding(.top, 24)
             }
             .padding(24)
         }

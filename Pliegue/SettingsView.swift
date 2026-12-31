@@ -34,16 +34,15 @@ struct SettingsView: View {
             }
             .tint(p.accent)
             .padding(.top, 24)
-            QuietButton(title: "Borrar récord y progreso") { confirmReset = true }
+            SmallButton(title: "Borrar récord y progreso") { confirmReset = true }
                 .padding(.top, 24)
-                .padding(.leading, -16)
             if privacyOptions {
-                QuietButton(title: "Privacidad de los anuncios") { Task { await ads.showPrivacyOptions() } }
-                    .padding(.leading, -16)
+                SmallButton(title: "Privacidad de los anuncios") { Task { await ads.showPrivacyOptions() } }
+                    .padding(.top, 12)
             }
             Spacer()
-            VStack(spacing: 4) {
-                QuietButton(title: "Volver", action: onBack)
+            VStack(spacing: 12) {
+                SmallButton(title: "Inicio", icon: "house.fill", action: onBack)
                 Text("Tipografía Inter · SIL Open Font License 1.1").font(.text(12)).foregroundStyle(p.quiet)
             }
             .frame(maxWidth: .infinity)

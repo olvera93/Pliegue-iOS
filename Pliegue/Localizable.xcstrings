@@ -214,6 +214,22 @@
         }
       }
     },
+    "Arrastra del 1 al 2 y suelta cuando los huecos se iluminen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag from 1 to 2 and let go when the holes light up"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glisse du 1 au 2 et lâche quand les trous s’allument"
+          }
+        }
+      }
+    },
     "Arriba y abajo": {
       "extractionState": "manual",
       "localizations": {
@@ -677,39 +693,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler le pli"
-          }
-        }
-      }
-    },
-    "Dobla por la línea punteada": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fold along the dashed line"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plie le long de la ligne pointillée"
-          }
-        }
-      }
-    },
-    "Dobla por la línea y suelta cuando los huecos lleguen a los círculos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fold along the line and let go when the holes reach the circles"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plie le long de la ligne et lâche quand les trous arrivent sur les cercles"
+            "value": "Annuler"
           }
         }
       }
@@ -1643,6 +1627,22 @@
         }
       }
     },
+    "Pista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice"
+          }
+        }
+      }
+    },
     "Pista (ver video)": {
       "localizations": {
         "en": {
@@ -1689,6 +1689,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pli final"
+          }
+        }
+      }
+    },
+    "Pon el dedo en el 1 y arrástralo hasta el 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put your finger on 1 and drag it to 2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pose le doigt sur le 1 et fais-le glisser jusqu’au 2"
           }
         }
       }
@@ -2086,6 +2102,22 @@
         }
       }
     },
+    "Sigue hasta el 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep going to 2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue jusqu’au 2"
+          }
+        }
+      }
+    },
     "Siguiente": {
       "localizations": {
         "en": {
@@ -2165,6 +2197,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sprint"
+          }
+        }
+      }
+    },
+    "Suelta cuando los huecos se iluminen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let go when the holes light up"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lâche quand les trous s’allument"
           }
         }
       }
@@ -2605,22 +2653,6 @@
         }
       }
     },
-    "Volver": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retour"
-          }
-        }
-      }
-    },
     "bloqueado": {
       "localizations": {
         "en": {
@@ -2713,6 +2745,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "une tache l’empêche"
+          }
+        }
+      }
+    },
+    "ver video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "watch video"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voir une vidéo"
+          }
+        }
+      }
+    },
+    "¡Ahora suelta!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now let go!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lâche maintenant !"
           }
         }
       }

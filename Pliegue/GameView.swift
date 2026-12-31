@@ -94,24 +94,25 @@ struct GameView: View {
     @ViewBuilder
     private var footer: some View {
         if let state = model.state, let level = model.level(for: state) {
-            VStack(spacing: 4) {
+            VStack(spacing: 8) {
+                // Alto fijo: si el texto pasa a dos líneas a mitad de un doblez, la hoja no se mueve.
                 Text(puzzleMessage(state, level))
                     .font(.text(16, .medium))
                     .foregroundStyle(p.ink)
                     .multilineTextAlignment(.center)
-                // En una fila si cabe; en pantallas estrechas o en francés, en dos.
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 0) {
-                        hintButtons(state)
-                        levelButtons
+                    .lineLimit(2).minimumScaleFactor(0.8)
+                    .frame(height: 42)
+                HStack(spacing: 8) {
+                    if HintAds.isAvailable {
+                        HintButton(enabled: state.phase == .playing && model.hint == nil && model.hintStatus != .loading, action: model.requestHint)
                     }
-                    VStack(spacing: 0) {
-                        HStack(spacing: 8) { hintButtons(state) }
-                        HStack(spacing: 8) { levelButtons }
-                    }
+                    ToolButton(title: "Deshacer", icon: "arrow.uturn.backward", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
+                    ToolButton(title: "Repetir", icon: "arrow.counterclockwise", action: model.restart)
+                    ToolButton(title: "Niveles", icon: "square.grid.3x3.fill", action: onExit)
                 }
             }
-            .padding(.bottom, 4)
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+            .padding(.bottom, 8)
         } else {
             Text(hint)
                 .font(.text(17, .medium))
@@ -122,25 +123,16 @@ struct GameView: View {
         }
     }
 
-    @ViewBuilder
-    private func hintButtons(_ state: GameState) -> some View {
-        if HintAds.isAvailable {
-            QuietButton(title: "Pista (ver video)", enabled: state.phase == .playing && model.hint == nil && model.hintStatus != .loading, action: model.requestHint)
-        }
-        QuietButton(title: "Deshacer", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
-    }
-
-    @ViewBuilder
-    private var levelButtons: some View {
-        QuietButton(title: "Reiniciar", action: model.restart)
-        QuietButton(title: "Niveles", action: onExit)
-    }
-
     private func puzzleMessage(_ state: GameState, _ level: PuzzleLevel) -> String {
-        if model.hint != nil {
-            return state.hasMovingHoles
-                ? String(localized: "Dobla por la línea y suelta cuando los huecos lleguen a los círculos")
-                : String(localized: "Dobla por la línea punteada")
+        if let hint = model.hint {
+            let moving = state.hasMovingHoles
+            if state.drag == nil {
+                return moving
+                    ? String(localized: "Arrastra del 1 al 2 y suelta cuando los huecos se iluminen")
+                    : String(localized: "Pon el dedo en el 1 y arrástralo hasta el 2")
+            }
+            if hint.isReady(model.preview(state)) { return String(localized: "¡Ahora suelta!") }
+            return moving ? String(localized: "Suelta cuando los huecos se iluminen") : String(localized: "Sigue hasta el 2")
         }
         switch model.hintStatus {
         case .loading: return String(localized: "Buscando una pista…")
@@ -171,9 +163,9 @@ struct GameView: View {
                 Overlay(opacity: 0.94) {
                     VStack(spacing: 12) {
                         Text("Pausa").font(.display(48)).foregroundStyle(p.ink).padding(.bottom, 16)
-                        PillButton(title: "Continuar", action: model.resume)
-                        PillButton(title: "Reiniciar", primary: false, action: model.restart)
-                        QuietButton(title: "Salir", action: onExit)
+                        PillButton(title: "Continuar", icon: "play.fill", action: model.resume)
+                        PillButton(title: "Reiniciar", icon: "arrow.counterclockwise", primary: false, action: model.restart)
+                        PillButton(title: "Salir", icon: "house.fill", primary: false, action: onExit)
                     }
                 }
             } else if state.phase == .finished {
@@ -211,12 +203,19 @@ private struct SheetView: View {
     var body: some View {
         GeometryReader { geo in
             let rect = SheetRect.fit(geo.size, aspect: state.aspect)
-            let visuals = makeVisuals()
-            let preview = model.preview(state)
+            let demo = hintDemo()
+            let visuals = makeVisuals(demo)
+            let shown = demo?.state ?? state
+            let preview = model.preview(shown)
             let config = model.config
+            // El dibujo sobresale un poco para no cortar las marcas que quedan junto al borde.
+            let bleed: CGFloat = 20
             Canvas { ctx, _ in
-                SheetRenderer.draw(ctx, state: state, preview: preview, visuals: visuals, palette: p, rect: rect, config: config)
+                var inner = ctx
+                inner.translateBy(x: bleed, y: bleed)
+                SheetRenderer.draw(inner, state: shown, preview: preview, visuals: visuals, palette: p, rect: rect, config: config)
             }
+            .padding(-bleed)
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
@@ -236,7 +235,36 @@ private struct SheetView: View {
         }
     }
 
-    private func makeVisuals() -> SheetVisuals {
+    private struct HintDemo {
+        let state: GameState
+        let finger: Vec2
+        let alpha: Float
+    }
+
+    /// Con una pista a la vista y sin el dedo en la hoja, la hoja enseña el doblez ella sola, en bucle:
+    /// el dedo se posa en el 1, dobla hasta el 2, espera un momento y la hoja vuelve a su sitio.
+    private func hintDemo() -> HintDemo? {
+        guard let gesture = model.hint?.gesture, state.phase == .playing, state.drag == nil else { return nil }
+        let release = 2.2
+        let t: Double
+        if state.hasMovingHoles {
+            // Los huecos pasan por su sitio cada media vuelta: el dedo se levanta justo entonces.
+            let half = Double(model.config.swayPeriodMs) / 2000
+            t = (Double(state.elapsedMs) / 1000 + release).truncatingRemainder(dividingBy: half)
+        } else {
+            t = max(0, now - model.hintStart).truncatingRemainder(dividingBy: 3.6)
+        }
+        // La primera vuelta empieza desde el principio.
+        guard now - t >= model.hintStart else { return nil }
+        let folded = t < release ? easeInOut((t - 0.4) / 1.1) : 1 - easeInOut((t - release - 0.3) / 0.3)
+        let finger = lerp(gesture.grab, gesture.to, Float(folded))
+        var demo = state
+        demo.drag = Fold(grab: gesture.grab, to: finger)
+        let alpha = clamp01(t / 0.3) * (1 - clamp01((t - release) / 0.2))
+        return HintDemo(state: demo, finger: finger, alpha: Float(alpha))
+    }
+
+    private func makeVisuals(_ demo: HintDemo?) -> SheetVisuals {
         let hasOutcome = state.lastOutcome != nil
         let sinceFold = now - model.foldTime
         // La solapa se queda doblada 0,11 s y se despliega en 0,22 s.
@@ -259,7 +287,12 @@ private struct SheetView: View {
             ghost = lerp(Vec2(0.02, y), Vec2(endX, y), eased)
             ghostAlpha = Float(clamp01(t / 0.12) * (1 - clamp01((t - 0.8) / 0.15)))
         }
-        return SheetVisuals(foldK: Float(foldK), burst: Float(burst), appear: Float(appear), ghost: ghost, ghostAlpha: ghostAlpha, hint: model.hint)
+        if model.hint != nil {
+            ghost = demo?.finger
+            ghostAlpha = demo?.alpha ?? 0
+        }
+        return SheetVisuals(foldK: Float(foldK), burst: Float(burst), appear: Float(appear), ghost: ghost, ghostAlpha: ghostAlpha,
+                            hint: model.hint?.gesture, hintDragging: state.drag != nil)
     }
 }
 
@@ -337,8 +370,8 @@ private struct ResultView: View {
                     }
                 }
                 .padding(.top, 24)
-                PillButton(title: "Otra vez", action: onAgain).padding(.top, 36)
-                QuietButton(title: "Inicio", action: onHome).padding(.top, 8)
+                PillButton(title: "Otra vez", icon: "arrow.counterclockwise", action: onAgain).padding(.top, 28)
+                PillButton(title: "Inicio", icon: "house.fill", primary: false, action: onHome).padding(.top, 12)
             }
         }
     }
@@ -382,12 +415,16 @@ private struct PuzzleResultView: View {
                         Text("Capítulo completo").font(.text(18, .medium)).foregroundStyle(p.accent)
                     }
                     if hasNext {
-                        PillButton(title: "Siguiente", action: onNext)
+                        PillButton(title: "Siguiente", icon: "arrow.right", action: onNext)
                     }
                 }
                 .padding(.top, 36)
-                PillButton(title: "Repetir", primary: false, action: onRetry).padding(.top, 10)
-                QuietButton(title: "Niveles", action: onLevels).padding(.top, 4)
+                HStack(spacing: 12) {
+                    PillButton(title: "Repetir", icon: "arrow.counterclockwise", primary: false, action: onRetry)
+                    PillButton(title: "Niveles", icon: "square.grid.3x3.fill", primary: false, action: onLevels)
+                }
+                .frame(maxWidth: PillButton.maxWidth)
+                .padding(.top, 12)
             }
         }
     }

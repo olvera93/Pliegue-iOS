@@ -60,8 +60,10 @@ final class GameModel {
     private(set) var puzzleRecord: PuzzleRecord?
     private(set) var undoCount = 0
 
-    /// Doblez que propone la pista. Se borra en cuanto cambia la hoja.
-    private(set) var hint: Fold?
+    /// Lo que enseña la pista. Sigue a la vista hasta que encaja algún punto o cambia la hoja.
+    private(set) var hint: Hint?
+    /// Desde cuándo la hoja puede enseñar el doblez de la pista ella sola.
+    private(set) var hintStart: TimeInterval = 0
     private(set) var hintStatus = HintStatus.none
     /// Enseña el video voluntario y dice si se ganó la pista.
     @ObservationIgnored var watchVideo: (_ stillWanted: @MainActor () -> Bool) async -> VideoOutcome = { _ in .unavailable }
@@ -161,7 +163,7 @@ final class GameModel {
 
     /// Devuelve true si el toque agarró la hoja.
     func dragStart(_ p: Vec2) -> Bool {
-        guard let s = state, let next = engine.beginDrag(s, at: p) else { return false }
+        guard let s = state, let next = engine.beginDrag(s, at: hint?.guidedGrab(p) ?? p) else { return false }
         previewMatches = 0
         apply(next)
         return true
@@ -169,7 +171,8 @@ final class GameModel {
 
     func dragMove(_ p: Vec2) {
         guard let s = state else { return }
-        let next = engine.updateDrag(s, to: p)
+        var next = engine.updateDrag(s, to: p)
+        if let hint, let drag = next.drag { next.drag = hint.guided(drag) }
         apply(next)
         let hits = engine.preview(next)?.matches.count ?? 0
         if hits > previewMatches { onEvent?(.previewHit) }
@@ -178,6 +181,7 @@ final class GameModel {
 
     func dragEnd() {
         guard let s = state else { return }
+        hintStart = Date().timeIntervalSinceReferenceDate + 0.8
         let next = engine.endDrag(s)
         if next.foldCount > s.foldCount, s.puzzle != nil, next.lastOutcome?.matches.isEmpty == false {
             history.append(engine.cancelDrag(s))
@@ -230,9 +234,9 @@ final class GameModel {
         guard let s = state, s.puzzle != nil, s.phase == .playing, hintStatus != .loading, hint == nil else { return }
         hintStatus = .loading
         Task { @MainActor [weak self] in
-            let fold = await Task.detached(priority: .userInitiated) { PuzzleSolver.nextFold(s) }.value
+            let found = await Task.detached(priority: .userInitiated) { PuzzleSolver.hint(s) }.value
             guard let self, self.isWaitingHint(from: s) else { return }
-            guard let fold else {
+            guard let found else {
                 self.hintStatus = .deadEnd
                 return
             }
@@ -241,7 +245,8 @@ final class GameModel {
             switch outcome {
             case .earned:
                 self.hintStatus = .none
-                self.hint = fold
+                self.hint = found
+                self.hintStart = Date().timeIntervalSinceReferenceDate + 0.4
             case .skipped: self.hintStatus = .none
             case .unavailable: self.hintStatus = .unavailable
             }
@@ -265,7 +270,12 @@ final class GameModel {
         let old = state
         let now = Date().timeIntervalSinceReferenceDate
         if old?.layoutId != next.layoutId { layoutTime = now }
-        if old?.layoutId != next.layoutId || old?.foldCount != next.foldCount { clearHint() }
+        if old?.layoutId != next.layoutId || old?.dots.count != next.dots.count {
+            clearHint()
+        } else if old?.foldCount != next.foldCount {
+            // Un doblez que no encaja nada no gasta la pista: el jugador ya vio el video.
+            hintStatus = .none
+        }
         if let old, old.score != next.score {
             scoreFrom = old.score
             scoreTime = now

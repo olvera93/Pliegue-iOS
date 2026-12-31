@@ -29,8 +29,10 @@ struct SheetVisuals {
     /// Dedo fantasma del tutorial, en unidades de hoja, y su opacidad.
     var ghost: Vec2?
     var ghostAlpha: Float
-    /// Doblez que propone la pista, si hay una a la vista.
+    /// Gesto que propone la pista, si hay una a la vista: del borde (1) al destino (2).
     var hint: Fold?
+    /// Verdadero mientras el jugador dobla: ya no hace falta enseñarle dónde agarrar.
+    var hintDragging = false
 }
 
 enum SheetRenderer {
@@ -149,14 +151,13 @@ enum SheetRenderer {
             drawBurst(ctx, s, v, p, r)
         }
 
-        // 8. Pista: la línea del pliegue, el punto que hay que mover y su hueco.
+        // 8. Pista: la línea del pliegue y el camino del dedo, del 1 al 2.
         if let hint = v.hint {
             if let edge = FoldMath.creaseSegment(hint, s.aspect) {
-                ctx.stroke(line(r.px(edge.a), r.px(edge.b)), with: .color(p.accent),
-                           style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [7, 7]))
+                ctx.stroke(line(r.px(edge.a), r.px(edge.b)), with: .color(p.accent.opacity(0.55)),
+                           style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [7, 7]))
             }
-            ctx.stroke(circle(r.px(hint.grab), dotRadius + 6), with: .color(p.accent), lineWidth: 2)
-            ctx.stroke(circle(r.px(hint.to), CGFloat(s.holes.first?.radius ?? Puzzle.holeRadius) * r.scale + 4), with: .color(p.accent), lineWidth: 2)
+            drawHintPath(ctx, hint, v, p, r)
         }
 
         // 9. Dedo fantasma del tutorial.
@@ -166,6 +167,35 @@ enum SheetRenderer {
             ctx.fill(circle(c, 22), with: .color(p.ink.opacity(0.12 * a)))
             ctx.stroke(circle(c, 22), with: .color(p.ink.opacity(0.45 * a)), lineWidth: 1.5)
         }
+    }
+
+    private static func drawHintPath(_ ctx: GraphicsContext, _ hint: Fold, _ v: SheetVisuals, _ p: Palette, _ r: SheetRect) {
+        let mark: CGFloat = 15
+        let a = r.px(hint.grab)
+        let b = r.px(hint.to)
+        // Zona donde soltar: la misma en la que la hoja se ajusta sola al doblez de la pista.
+        let zone = circle(b, CGFloat(Hint.reach) * r.scale)
+        ctx.fill(zone, with: .color(p.accent.opacity(0.14)))
+        ctx.stroke(zone, with: .color(p.accent), lineWidth: 1.5)
+        if !v.hintDragging {
+            let n = FoldMath.normal(hint)
+            let dir = CGPoint(x: CGFloat(n.x), y: CGFloat(n.y))
+            let start = CGPoint(x: a.x + dir.x * mark, y: a.y + dir.y * mark)
+            let tip = CGPoint(x: b.x - dir.x * (mark + 3), y: b.y - dir.y * (mark + 3))
+            var arrow = line(start, tip)
+            for side in [CGFloat(1), -1] {
+                arrow.move(to: tip)
+                arrow.addLine(to: CGPoint(x: tip.x - dir.x * 11 - dir.y * 8 * side, y: tip.y - dir.y * 11 + dir.x * 8 * side))
+            }
+            ctx.stroke(arrow, with: .color(p.accent), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+            drawMark(ctx, "1", a, mark, p)
+        }
+        drawMark(ctx, "2", b, mark, p)
+    }
+
+    private static func drawMark(_ ctx: GraphicsContext, _ number: String, _ c: CGPoint, _ radius: CGFloat, _ p: Palette) {
+        ctx.fill(circle(c, radius), with: .color(p.accent))
+        ctx.draw(Text(verbatim: number).font(.text(17, .semibold)).foregroundColor(p.paper), at: c)
     }
 
     private static func drawStain(_ ctx: GraphicsContext, _ st: Stain, _ p: Palette, _ r: SheetRect, _ appear: CGFloat, _ warn: Bool) {

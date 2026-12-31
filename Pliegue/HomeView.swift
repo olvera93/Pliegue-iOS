@@ -22,9 +22,9 @@ struct HomeView: View {
                     .font(.text(15, .medium)).foregroundStyle(p.ink).padding(.top, 40)
             }
             VStack(spacing: 12) {
-                PillButton(title: "Jugar") { onPlay(false) }
-                PillButton(title: "Puzles", primary: false, action: onPuzzles)
-                PillButton(title: "Reto diario", primary: false) { onPlay(true) }
+                PillButton(title: "Jugar", icon: "play.fill") { onPlay(false) }
+                PillButton(title: "Puzles", icon: "square.grid.3x3.fill", primary: false, action: onPuzzles)
+                PillButton(title: "Reto diario", icon: "calendar", primary: false) { onPlay(true) }
                 Text("Hoy: \(loc(today.rule.name)) · \(loc(today.rule.description).lowercased())")
                     .font(.text(14)).foregroundStyle(p.quiet).multilineTextAlignment(.center)
                 if store.totalStars > 0 {
@@ -37,7 +37,7 @@ struct HomeView: View {
             }
             .padding(.top, 24)
             Spacer()
-            QuietButton(title: "Ajustes", action: onSettings)
+            SmallButton(title: "Ajustes", icon: "gearshape.fill", action: onSettings)
         }
         .padding(24)
     }

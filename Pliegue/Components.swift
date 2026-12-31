@@ -1,52 +1,115 @@
 import SwiftUI
 import PliegueCore
 
-/// Botón en forma de píldora: relleno de tinta si es el principal, solo contorno si no.
+/// Botón en forma de píldora: relleno de tinta si es el principal, de papel con contorno si no.
 struct PillButton: View {
     let title: LocalizedStringKey
+    var icon: String?
     var primary = true
-    var width: CGFloat? = 240
     let action: () -> Void
     @Environment(\.palette) private var p
 
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(.text(18, .medium))
-                .foregroundStyle(primary ? p.paper : p.ink)
-                .frame(width: width)
-                .padding(.horizontal, 36)
-                .padding(.vertical, 16)
-                .background {
-                    if primary {
-                        Capsule().fill(p.ink)
-                    } else {
-                        Capsule().strokeBorder(p.ink.opacity(0.3), lineWidth: 1.5)
-                    }
-                }
-                .contentShape(Capsule())
+            HStack(spacing: 10) {
+                if let icon { Image(systemName: icon).font(.system(size: 16, weight: .semibold)) }
+                Text(title).font(.text(18, .medium)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(primary ? p.paper : p.ink)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 16)
+            .frame(maxWidth: PillButton.maxWidth)
+            .background { Capsule().fill(primary ? p.ink : p.paper) }
+            .overlay { if !primary { Capsule().strokeBorder(p.ink.opacity(0.55), lineWidth: 1.5) } }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    static let maxWidth: CGFloat = 312
+}
+
+/// Botón pequeño para acciones secundarias, con el mismo papel y contorno que los grandes.
+struct SmallButton: View {
+    let title: LocalizedStringKey
+    var icon: String?
+    let action: () -> Void
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                if let icon { Image(systemName: icon).font(.system(size: 14, weight: .semibold)) }
+                Text(title).font(.text(16, .medium)).lineLimit(1)
+            }
+            .foregroundStyle(p.ink)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 12)
+            .background { Capsule().fill(p.paper) }
+            .overlay { Capsule().strokeBorder(p.ink.opacity(0.4), lineWidth: 1.5) }
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
     }
 }
 
-struct QuietButton: View {
+/// Botón del pie del Puzle: icono y, debajo, su nombre.
+struct ToolButton: View {
     let title: LocalizedStringKey
+    let icon: String
     var enabled = true
     let action: () -> Void
     @Environment(\.palette) private var p
 
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(.text(16, .medium))
-                .foregroundStyle(p.quiet.opacity(enabled ? 1 : 0.35))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .contentShape(Rectangle())
+            VStack(spacing: 3) {
+                Image(systemName: icon).font(.system(size: 18, weight: .semibold)).frame(height: 22)
+                Text(title).font(.text(13, .medium)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(p.ink.opacity(enabled ? 1 : 0.35))
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity)
+            .frame(height: 58)
+            .background { RoundedRectangle(cornerRadius: 16).fill(p.paper.opacity(enabled ? 1 : 0.5)) }
+            .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(p.ink.opacity(enabled ? 0.4 : 0.12), lineWidth: 1.5) }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
+    }
+}
+
+/// Botón de pista: el más visible del pie, y dice antes de pulsar que hay un video.
+struct HintButton: View {
+    let enabled: Bool
+    let action: () -> Void
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "lightbulb.fill").font(.system(size: 20, weight: .semibold))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Pista").font(.text(16, .semibold))
+                    HStack(spacing: 4) {
+                        Image(systemName: "play.rectangle.fill").font(.system(size: 10))
+                        Text("ver video").font(.text(12, .medium))
+                    }
+                }
+                .lineLimit(1)
+            }
+            .foregroundStyle(p.paper)
+            .padding(.horizontal, 14)
+            .frame(height: 58)
+            .background { RoundedRectangle(cornerRadius: 16).fill(p.ink) }
+            .opacity(enabled ? 1 : 0.4)
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityLabel("Pista (ver video)")
     }
 }
 
@@ -124,7 +187,8 @@ struct Praise: View {
                 .font(.text(22, .semibold)).foregroundStyle(p.accent)
                 .lineLimit(1).minimumScaleFactor(0.6)
             if store.playerName.isEmpty && !store.nameAsked {
-                QuietButton(title: "¿Cómo te llamas?") { asking = true }
+                SmallButton(title: "¿Cómo te llamas?") { asking = true }
+                    .padding(.top, 10)
             }
         }
         .alert("¿Cómo te llamas?", isPresented: $asking) {
