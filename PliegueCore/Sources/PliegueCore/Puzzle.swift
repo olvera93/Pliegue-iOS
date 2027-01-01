@@ -20,6 +20,8 @@ public struct PuzzleLevel: Sendable {
     /// Huecos que se mueven. Todos van al mismo ritmo y pasan por su sitio a la vez, así que siempre
     /// hay un momento en que la hoja se resuelve en `par` dobleces.
     public var motions: [HoleMotion] = []
+    /// En las hojas de vidrio, el color de cada punto y del hueco que ocupa su mismo lugar en la lista.
+    public var colors: [Int] = []
 }
 
 /// Un tramo de hojas seguidas. `range` apunta a `Puzzle.levels`, porque las estrellas se guardan por
@@ -34,11 +36,12 @@ public enum Puzzle {
     public static let aspect: Float = 1.5
     public static let holeRadius: Float = 0.085
 
-    public static let levels: [PuzzleLevel] = Chapter1.levels + Chapter2.levels + Chapter3.levels
+    public static let levels: [PuzzleLevel] = Chapter1.levels + Chapter2.levels + Chapter3.levels + Chapter4.levels
     public static let chapters: [PuzzleChapter] = [
         PuzzleChapter(name: "Capítulo 1 · Papel", range: 0..<12),
         PuzzleChapter(name: "Capítulo 2 · Cartón", range: 12..<24),
         PuzzleChapter(name: "Capítulo 3 · Seda", range: 24..<36),
+        PuzzleChapter(name: "Capítulo 4 · Vidrio", range: 36..<48),
     ]
     public static var maxStars: Int { levels.count * 3 }
 

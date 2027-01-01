@@ -42,10 +42,13 @@ enum SheetRenderer {
         state s: GameState,
         preview: FoldResolution?,
         visuals v: SheetVisuals,
-        palette p: Palette,
+        palette: Palette,
         rect r: SheetRect,
         config: GameConfig
     ) {
+        let p = s.isGlass ? palette.onGlass : palette
+        // Al terminar una hoja de vidrio, las marcas se desvanecen y queda solo el vitral.
+        let marks = s.isGlass && s.phase == .finished ? 1 - easeOut(Double(v.burst)) : 1
         let sheet = FoldMath.sheet(s.aspect)
         let fold: Fold?
         let k: Float
@@ -63,16 +66,19 @@ enum SheetRenderer {
 
         // 1. Parte fija de la hoja y sus marcas de pliegue.
         if let fold {
-            ctx.fill(polygon(FoldMath.clipPolygon(sheet, fold, keepFlap: false), r), with: .color(p.paper))
+            let fixed = FoldMath.clipPolygon(sheet, fold, keepFlap: false)
+            ctx.fill(polygon(fixed, r), with: .color(p.paper))
+            if s.isGlass { drawGlass(ctx, s, v, p.glass, r, outline: fixed, clip: { FoldMath.clipPolygon($0, fold, keepFlap: false) }) }
             for c in s.creases {
                 if let seg = FoldMath.clipSegment(c, fold, keepFlap: false) {
-                    ctx.stroke(line(r.px(seg.a), r.px(seg.b)), with: .color(p.crease), lineWidth: creaseWidth)
+                    ctx.stroke(line(r.px(seg.a), r.px(seg.b)), with: .color(p.crease.opacity(marks)), lineWidth: creaseWidth)
                 }
             }
         } else {
             ctx.fill(polygon(sheet, r), with: .color(p.paper))
+            if s.isGlass { drawGlass(ctx, s, v, p.glass, r, outline: sheet) }
             for c in s.creases {
-                ctx.stroke(line(r.px(c.a), r.px(c.b)), with: .color(p.crease), lineWidth: creaseWidth)
+                ctx.stroke(line(r.px(c.a), r.px(c.b)), with: .color(p.crease.opacity(marks)), lineWidth: creaseWidth)
             }
         }
 
@@ -81,7 +87,7 @@ enum SheetRenderer {
         let dotRadius = CGFloat(config.dotRadius) * r.scale * (0.5 + 0.5 * appear)
         for d in s.dots {
             if let fold, FoldMath.isOnFlap(d.pos, fold) { continue }
-            ctx.fill(circle(r.px(d.pos), dotRadius), with: .color(p.ink.opacity(appear)))
+            drawDot(ctx, d, r.px(d.pos), dotRadius, p, appear)
         }
 
         // 3. La solapa doblada, con sombra y las marcas que lleva encima.
@@ -97,11 +103,16 @@ enum SheetRenderer {
                     shadowCtx.fill(moved, with: .color(shadow))
                 }
                 ctx.fill(moved, with: .color(k > 0.5 ? p.flap : p.paper))
+                if s.isGlass {
+                    drawGlass(ctx, s, v, p.glass, r, outline: flapPoly,
+                              clip: { FoldMath.clipPolygon($0, fold, keepFlap: true) },
+                              move: { FoldMath.foldedPosition($0, fold, k) })
+                }
                 for c in s.creases {
                     if let seg = FoldMath.clipSegment(c, fold, keepFlap: true) {
                         let a = r.px(FoldMath.foldedPosition(seg.a, fold, k))
                         let b = r.px(FoldMath.foldedPosition(seg.b, fold, k))
-                        ctx.stroke(line(a, b), with: .color(p.crease), lineWidth: creaseWidth)
+                        ctx.stroke(line(a, b), with: .color(p.crease.opacity(marks)), lineWidth: creaseWidth)
                     }
                 }
                 if let edge = FoldMath.creaseSegment(fold, s.aspect) {
@@ -129,20 +140,27 @@ enum SheetRenderer {
             let radius = CGFloat(h.radius) * r.scale * (0.6 + 0.4 * appear)
             let glow = glowing.contains(h.id)
             let dimmed: CGFloat = (fold != nil && k > 0.5 && FoldMath.isOnFlap(h.pos, fold!)) ? 0.3 : 1
-            let color = glow ? p.accent : p.ink
-            ctx.fill(circle(c, radius), with: .color(color.opacity(0.08 * appear * dimmed)))
-            ctx.stroke(circle(c, radius), with: .color(color.opacity((glow ? 0.95 : 0.5) * appear * dimmed)),
-                       lineWidth: glow ? 2.5 : 1.8)
+            let alpha = appear * dimmed
+            if let color = h.color {
+                let ink = p.glass.inks[color]
+                ctx.fill(circle(c, radius), with: .color(ink.opacity((glow ? 0.4 : 0.15) * alpha)))
+                ctx.stroke(circle(c, radius), with: .color(ink.opacity(alpha)), lineWidth: glow ? 4 : 2.2)
+                ctx.fill(symbol(color, c, 6), with: .color(ink.opacity(alpha)))
+            } else {
+                let color = glow ? p.accent : p.ink
+                ctx.fill(circle(c, radius), with: .color(color.opacity(0.08 * alpha)))
+                ctx.stroke(circle(c, radius), with: .color(color.opacity((glow ? 0.95 : 0.5) * alpha)), lineWidth: glow ? 2.5 : 1.8)
+            }
         }
 
         // 5. Manchas, siempre visibles; en rojo si el doblez en curso llevaría un punto a una.
         let warn = preview?.stained == true
-        for st in s.stains { drawStain(ctx, st, p, r, appear, warn) }
+        for st in s.stains { drawStain(ctx, st, p, r, appear * CGFloat(marks), warn) }
 
         // 6. Puntos que viajan en la solapa.
         if let fold, k > 0.001 {
             for d in s.dots where FoldMath.isOnFlap(d.pos, fold) {
-                ctx.fill(circle(r.px(FoldMath.foldedPosition(d.pos, fold, k)), dotRadius), with: .color(p.ink.opacity(appear)))
+                drawDot(ctx, d, r.px(FoldMath.foldedPosition(d.pos, fold, k)), dotRadius, p, appear)
             }
         }
 
@@ -166,6 +184,68 @@ enum SheetRenderer {
             let a = Double(v.ghostAlpha)
             ctx.fill(circle(c, 22), with: .color(p.ink.opacity(0.12 * a)))
             ctx.stroke(circle(c, 22), with: .color(p.ink.opacity(0.45 * a)), lineWidth: 1.5)
+        }
+    }
+
+    /// El vidrio de una parte de la hoja: los trozos pintados, el plomo entre ellos y el brillo.
+    /// Los del último doblez se extienden desde su hueco. `clip` recorta cada trozo a esa parte y
+    /// `move` lo lleva con la solapa.
+    private static func drawGlass(
+        _ ctx: GraphicsContext, _ s: GameState, _ v: SheetVisuals, _ g: GlassColors, _ r: SheetRect,
+        outline: [Vec2],
+        clip: ([Vec2]) -> [Vec2] = { $0 },
+        move: (Vec2) -> Vec2 = { $0 }
+    ) {
+        guard outline.count >= 3 else { return }
+        let sheet = polygon(outline.map(move), r)
+        let spread = easeOut(Double(v.burst))
+        let fresh = s.panes.count - (s.lastOutcome?.matches.count ?? 0)
+        // Durante el juego el color es suave; al llenar el último hueco, el vitral se enciende.
+        let light = s.phase == .finished ? 0.6 + 0.35 * spread : 0.6
+        var inner = ctx
+        inner.clip(to: sheet)
+        for (i, pane) in s.panes.enumerated() {
+            let shape = clip(pane.shape)
+            guard shape.count >= 3 else { continue }
+            let path = polygon(shape.map(move), r)
+            let grow = i >= fresh ? spread : 1
+            var paint = inner
+            paint.clip(to: path)
+            if grow < 1 {
+                paint.fill(circle(r.px(move(pane.center)), 1.9 * r.scale * CGFloat(grow)), with: .color(g.panes[pane.color].opacity(light)))
+            } else {
+                paint.fill(path, with: .color(g.panes[pane.color].opacity(light)))
+            }
+            inner.stroke(path, with: .color(g.lead.opacity(grow)), style: StrokeStyle(lineWidth: 3, lineJoin: .round))
+        }
+        for (x, width) in [(Float(0.18), Float(0.16)), (0.42, 0.05)] {
+            let band = [Vec2(x + 0.75, 0), Vec2(x + width + 0.75, 0), Vec2(x + width - 0.75, s.aspect), Vec2(x - 0.75, s.aspect)]
+            let shape = clip(band)
+            if shape.count >= 3 { inner.fill(polygon(shape.map(move), r), with: .color(g.sheen)) }
+        }
+        ctx.stroke(sheet, with: .color(g.edge), lineWidth: 1.5)
+    }
+
+    private static func drawDot(_ ctx: GraphicsContext, _ d: InkDot, _ c: CGPoint, _ radius: CGFloat, _ p: Palette, _ appear: CGFloat) {
+        guard let color = d.color else {
+            ctx.fill(circle(c, radius), with: .color(p.ink.opacity(appear)))
+            return
+        }
+        ctx.fill(circle(c, radius), with: .color(p.glass.inks[color].opacity(appear)))
+        ctx.stroke(circle(c, radius), with: .color(p.glass.halo.opacity(appear)), lineWidth: 2)
+        ctx.fill(symbol(color, c, 5), with: .color(p.glass.halo.opacity(appear)))
+    }
+
+    /// Una forma por color (círculo, triángulo y cuadrado), para quien no los distingue bien.
+    private static func symbol(_ color: Int, _ c: CGPoint, _ r: CGFloat) -> Path {
+        switch color {
+        case 0: return circle(c, r * 0.8)
+        case 1:
+            var path = Path()
+            path.addLines([CGPoint(x: c.x, y: c.y - r), CGPoint(x: c.x + r * 0.95, y: c.y + r * 0.7), CGPoint(x: c.x - r * 0.95, y: c.y + r * 0.7)])
+            path.closeSubpath()
+            return path
+        default: return Path(CGRect(x: c.x - r * 0.75, y: c.y - r * 0.75, width: r * 1.5, height: r * 1.5))
         }
     }
 
@@ -224,11 +304,12 @@ enum SheetRenderer {
             let radius = CGFloat(m.hole.radius) * r.scale
             let fill = CGFloat(easeOut(b / 0.25))
             let shrink = CGFloat(clamp01((b - 0.45) / 0.55))
-            ctx.fill(circle(c, radius * (0.45 + 0.55 * fill) * (1 - 0.9 * shrink)), with: .color(p.accent.opacity(1 - shrink)))
-            ctx.stroke(circle(c, radius + 0.18 * r.scale * CGFloat(easeOut(b))), with: .color(p.accent.opacity(0.8 * (1 - b))), lineWidth: 2)
+            let tint = m.hole.color.map { p.glass.inks[$0] } ?? p.accent
+            ctx.fill(circle(c, radius * (0.45 + 0.55 * fill) * (1 - 0.9 * shrink)), with: .color(tint.opacity(1 - shrink)))
+            ctx.stroke(circle(c, radius + 0.18 * r.scale * CGFloat(easeOut(b))), with: .color(tint.opacity(0.8 * (1 - b))), lineWidth: 2)
             if m.perfect {
                 let pb = clamp01((b - 0.1) / 0.9)
-                ctx.stroke(circle(c, radius + 0.3 * r.scale * CGFloat(easeOut(pb))), with: .color(p.accent.opacity(0.5 * (1 - pb))), lineWidth: 1.5)
+                ctx.stroke(circle(c, radius + 0.3 * r.scale * CGFloat(easeOut(pb))), with: .color(tint.opacity(0.5 * (1 - pb))), lineWidth: 1.5)
             }
         }
 

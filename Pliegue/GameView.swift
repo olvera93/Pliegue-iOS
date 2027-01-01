@@ -27,7 +27,7 @@ struct GameView: View {
                     footer
                 }
                 .padding(.horizontal, 20)
-                overlays
+                overlays(now)
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -169,8 +169,11 @@ struct GameView: View {
     // MARK: - Capas
 
     @ViewBuilder
-    private var overlays: some View {
+    private func overlays(_ now: TimeInterval) -> some View {
         if let state = model.state {
+            // El vitral terminado se ve entero un momento antes de que salga el resultado.
+            let admire = state.isGlass ? 1.5 : 0
+            let sinceEnd = now - model.foldTime
             if state.phase == .paused {
                 Overlay(opacity: 0.94) {
                     VStack(spacing: 12) {
@@ -180,7 +183,7 @@ struct GameView: View {
                         PillButton(title: "Salir", icon: "house.fill", primary: false, action: onExit)
                     }
                 }
-            } else if state.phase == .finished {
+            } else if state.phase == .finished && sinceEnd >= admire {
                 Group {
                     if let puzzle = state.puzzle, let level = model.level(for: state) {
                         PuzzleResultView(
@@ -195,6 +198,7 @@ struct GameView: View {
                     }
                 }
                 .transition(.opacity)
+                .opacity(state.isGlass ? clamp01((sinceEnd - admire) / 0.4) : 1)
             }
         }
     }
@@ -406,7 +410,7 @@ private struct PuzzleResultView: View {
     @Environment(\.palette) private var p
 
     var body: some View {
-        Overlay(opacity: 0.88) {
+        Overlay(opacity: level.colors.isEmpty ? 0.88 : 0.82) {
             VStack(spacing: 0) {
                 Praise(store: store, perfect: progress.stars == 3).padding(.bottom, 12)
                 (endless ? Text("Nivel \(level.number) resuelto") : Text("Puzle \(level.number) resuelto")).font(.text(15, .medium)).foregroundStyle(p.quiet)

@@ -1,6 +1,6 @@
 # Pliegue para iOS
 
-Versión en SwiftUI del mismo juego que la app de Android ([olvera93/Pliegue](https://github.com/olvera93/Pliegue)): partida de 45 s, Reto diario con regla del día y modo Puzle con 36 hojas en tres capítulos.
+Versión en SwiftUI del mismo juego que la app de Android ([olvera93/Pliegue](https://github.com/olvera93/Pliegue)): partida de 45 s, Reto diario con regla del día y modo Puzle con 48 hojas en cuatro capítulos y Sin fin.
 
 ## Abrirlo
 

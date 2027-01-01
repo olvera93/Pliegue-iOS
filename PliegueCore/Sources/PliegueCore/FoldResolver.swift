@@ -20,7 +20,7 @@ public enum FoldResolver {
 
         var candidates: [(dot: InkDot, landing: Vec2, hole: Hole, distance: Float)] = []
         for (dot, landing) in landings {
-            for hole in freeHoles {
+            for hole in freeHoles where hole.color == dot.color {
                 let d = landing.distance(to: hole.pos)
                 if d <= hole.radius { candidates.append((dot, landing, hole, d)) }
             }

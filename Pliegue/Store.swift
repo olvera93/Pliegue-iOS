@@ -68,7 +68,13 @@ final class Store {
 
     func dailyBest(for dateKey: String) -> Int { dailyDate == dateKey ? dailyBest : 0 }
     func stars(for levelIndex: Int) -> Int { levelIndex < puzzleStars.count ? puzzleStars[levelIndex] : 0 }
-    func isUnlocked(_ levelIndex: Int) -> Bool { levelIndex == 0 || stars(for: levelIndex - 1) > 0 }
+    func isUnlocked(_ levelIndex: Int) -> Bool {
+        #if DEBUG
+        return true // Desde Xcode se puede probar cualquier hoja.
+        #else
+        return levelIndex == 0 || stars(for: levelIndex - 1) > 0
+        #endif
+    }
     var totalStars: Int { puzzleStars.reduce(0, +) }
     /// El nivel de Sin fin que toca jugar, contando desde 1.
     var endlessLevel: Int { endlessStars.count + 1 }

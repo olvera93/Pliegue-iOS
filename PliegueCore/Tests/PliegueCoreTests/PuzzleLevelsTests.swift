@@ -42,6 +42,7 @@ final class PuzzleLevelsTests: XCTestCase {
         XCTAssertFalse(Puzzle.endsChapter(12))
         XCTAssertTrue(Puzzle.endsChapter(23))
         XCTAssertTrue(Puzzle.endsChapter(35))
+        XCTAssertTrue(Puzzle.endsChapter(47))
     }
 
     /// Margen con el borde y separación entre marcas, para que ninguna hoja quede ilegible.

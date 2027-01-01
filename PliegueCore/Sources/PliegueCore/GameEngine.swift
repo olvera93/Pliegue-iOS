@@ -23,11 +23,14 @@ public final class GameEngine {
     public func startPuzzle(_ level: PuzzleLevel, index: Int) -> GameState {
         var id = 1
         var dots: [InkDot] = []
-        for p in level.dots { dots.append(InkDot(id: id, pos: p)); id += 1 }
+        for (i, p) in level.dots.enumerated() {
+            dots.append(InkDot(id: id, pos: p, color: level.colors.isEmpty ? nil : level.colors[i]))
+            id += 1
+        }
         var holes: [Hole] = []
         for (i, p) in level.holes.enumerated() {
             let sway = level.motions.first { $0.hole == i }.map { Sway(home: p, by: $0.by) }
-            holes.append(Hole(id: id, pos: p, radius: level.holeRadius, sway: sway))
+            holes.append(Hole(id: id, pos: p, radius: level.holeRadius, sway: sway, color: level.colors.isEmpty ? nil : level.colors[i]))
             id += 1
         }
         var stains: [Stain] = []
@@ -181,6 +184,7 @@ public final class GameEngine {
         next.dots = state.dots.filter { !usedDots.contains($0.id) }
         next.holes = state.holes.filter { !usedHoles.contains($0.id) }
         next.creases = appendCrease(state.creases, fold: fold, aspect: state.aspect)
+        next.panes = state.panes + panes(for: res.matches, in: state)
         next.lastOutcome = FoldOutcome(fold: fold, matches: res.matches, stained: false, points: 0, multiplier: 1)
         next.matchedTotal = state.matchedTotal + matched
         next.perfectTotal = state.perfectTotal + res.matches.filter(\.perfect).count
@@ -191,6 +195,20 @@ public final class GameEngine {
         next.puzzle = progress
         next.phase = solved ? .finished : .playing
         return next
+    }
+
+    /// Los trozos de vidrio que pintan esos encajes. La frontera entre dos huecos es justo el pliegue
+    /// que llevaría uno al otro, así que basta recortar la hoja por cada uno de esos pliegues.
+    private func panes(for matches: [Match], in state: GameState) -> [Pane] {
+        let centers = state.holes.map(\.home) + state.panes.map(\.center)
+        return matches.compactMap { match in
+            guard let color = match.hole.color else { return nil }
+            let center = match.hole.home
+            let shape = centers.filter { $0 != center }.reduce(FoldMath.sheet(state.aspect)) { shape, other in
+                FoldMath.clipPolygon(shape, Fold(grab: other, to: center), keepFlap: false)
+            }
+            return Pane(color: color, center: center, shape: shape)
+        }
     }
 
     private func appendCrease(_ creases: [Crease], fold: Fold, aspect: Float) -> [Crease] {
