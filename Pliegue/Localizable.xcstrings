@@ -514,6 +514,22 @@
         }
       }
     },
+    "Con manchas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stained"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des taches"
+          }
+        }
+      }
+    },
     "Con tres manchas, el orden lo es todo": {
       "extractionState": "manual",
       "localizations": {
@@ -936,6 +952,22 @@
         }
       }
     },
+    "En movimiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En mouvement"
+          }
+        }
+      }
+    },
     "Encajados": {
       "localizations": {
         "en": {
@@ -1133,6 +1165,38 @@
         }
       }
     },
+    "Hoja grande": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big sheet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande feuille"
+          }
+        }
+      }
+    },
+    "Hoja lisa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean sheet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feuille lisse"
+          }
+        }
+      }
+    },
     "Hoy: %@ · %@": {
       "localizations": {
         "en": {
@@ -1200,6 +1264,22 @@
         }
       }
     },
+    "Huecos pequeños y una mancha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small holes and a stain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De petits trous et une tache"
+          }
+        }
+      }
+    },
     "Inicio": {
       "localizations": {
         "en": {
@@ -1248,6 +1328,22 @@
         }
       }
     },
+    "La más difícil de estas diez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hardest of these ten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La plus difficile de ces dix"
+          }
+        }
+      }
+    },
     "Laberinto": {
       "extractionState": "manual",
       "localizations": {
@@ -1261,6 +1357,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Labyrinthe"
+          }
+        }
+      }
+    },
+    "Las manchas deciden el orden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stains decide the order"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les taches décident de l’ordre"
           }
         }
       }
@@ -1441,6 +1553,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "NOUVEAU RECORD"
+          }
+        }
+      }
+    },
+    "Nivel %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau %lld"
+          }
+        }
+      }
+    },
+    "Nivel %lld resuelto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld solved"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau %lld résolu"
           }
         }
       }
@@ -1726,6 +1870,22 @@
         }
       }
     },
+    "Preparando la hoja…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting the sheet ready…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation de la feuille…"
+          }
+        }
+      }
+    },
     "Primer doblez": {
       "extractionState": "manual",
       "localizations": {
@@ -1789,6 +1949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Essaie les diagonales"
+          }
+        }
+      }
+    },
+    "Pulso firme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steady hand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main sûre"
           }
         }
       }
@@ -1922,6 +2098,22 @@
         }
       }
     },
+    "Respiro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breather"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
     "Reto diario": {
       "localizations": {
         "en": {
@@ -2034,6 +2226,22 @@
         }
       }
     },
+    "Seguir en Sin fin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue in Endless"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer en Sans fin"
+          }
+        }
+      }
+    },
     "Seis puntos, la menor cantidad de dobleces": {
       "extractionState": "manual",
       "localizations": {
@@ -2130,6 +2338,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suivant"
+          }
+        }
+      }
+    },
+    "Sin fin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans fin"
+          }
+        }
+      }
+    },
+    "Sin fin: nivel %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless: level %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans fin : niveau %lld"
           }
         }
       }
@@ -2549,6 +2789,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un trio, une paire et deux points isolés"
+          }
+        }
+      }
+    },
+    "Una hoja tranquila para tomar aire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A calm sheet to catch your breath"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une feuille tranquille pour souffler"
           }
         }
       }

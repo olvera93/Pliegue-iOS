@@ -3,16 +3,18 @@ import XCTest
 
 final class PuzzleSolverTests: XCTestCase {
     private let engine = GameEngine()
+    /// Las hojas de los capítulos y una muestra de Sin fin.
+    private static let sheets = Puzzle.levels + (1...60).map(Endless.level)
 
     /// Seguir las pistas desde el principio resuelve cada hoja con tres estrellas.
     func testFollowingHintsSolvesEveryLevelInItsPar() throws {
-        for (i, level) in Puzzle.levels.enumerated() {
+        for (i, level) in Self.sheets.enumerated() {
             var state = engine.startPuzzle(level, index: i)
             for _ in 0..<level.par {
-                state = engine.commit(state, fold: try XCTUnwrap(PuzzleSolver.nextFold(state), "hoja \(level.number)"))
+                state = engine.commit(state, fold: try XCTUnwrap(PuzzleSolver.nextFold(state), "\(level.number) \(level.title)"))
             }
-            XCTAssertEqual(state.phase, .finished, "hoja \(level.number)")
-            XCTAssertEqual(state.puzzle?.stars, 3, "hoja \(level.number)")
+            XCTAssertEqual(state.phase, .finished, "\(level.number) \(level.title)")
+            XCTAssertEqual(state.puzzle?.stars, 3, "\(level.number) \(level.title)")
         }
     }
 
@@ -20,25 +22,25 @@ final class PuzzleSolverTests: XCTestCase {
     /// casi 20 puntos de pantalla, el doblez encaja lo mismo que la solución.
     func testFollowingTheHintGestureSolvesEveryLevelInItsPar() throws {
         let offs = [Vec2(0, 0), Vec2(0.05, 0), Vec2(-0.05, 0), Vec2(0, 0.05), Vec2(0, -0.05)]
-        for (i, level) in Puzzle.levels.enumerated() {
+        for (i, level) in Self.sheets.enumerated() {
             var state = engine.startPuzzle(level, index: i)
             for _ in 0..<level.par {
-                let hint = try XCTUnwrap(PuzzleSolver.hint(state), "hoja \(level.number)")
+                let hint = try XCTUnwrap(PuzzleSolver.hint(state), "\(level.number) \(level.title)")
                 let target = hint.gesture.to
-                XCTAssertLessThan(target.distance(to: FoldMath.clampToSheet(target, state.aspect)), 0.02, "hoja \(level.number)")
-                XCTAssertGreaterThan(FoldMath.length(hint.gesture), 0.2, "hoja \(level.number)")
+                XCTAssertLessThan(target.distance(to: FoldMath.clampToSheet(target, state.aspect)), 0.02, "\(level.number) \(level.title)")
+                XCTAssertGreaterThan(FoldMath.length(hint.gesture), 0.2, "\(level.number) \(level.title)")
                 for off in offs {
                     let start = hint.guidedGrab(hint.gesture.grab + off)
-                    var drag = try XCTUnwrap(engine.beginDrag(state, at: start), "hoja \(level.number)")
+                    var drag = try XCTUnwrap(engine.beginDrag(state, at: start), "\(level.number) \(level.title)")
                     drag.drag = hint.guided(Fold(grab: start, to: target + off))
-                    XCTAssertTrue(hint.isReady(engine.preview(drag)), "hoja \(level.number), desvío \(off)")
+                    XCTAssertTrue(hint.isReady(engine.preview(drag)), "\(level.number) \(level.title), desvío \(off)")
                 }
                 var drag = try XCTUnwrap(engine.beginDrag(state, at: hint.gesture.grab))
                 drag.drag = hint.gesture
                 state = engine.endDrag(drag)
             }
-            XCTAssertEqual(state.phase, .finished, "hoja \(level.number)")
-            XCTAssertEqual(state.puzzle?.stars, 3, "hoja \(level.number)")
+            XCTAssertEqual(state.phase, .finished, "\(level.number) \(level.title)")
+            XCTAssertEqual(state.puzzle?.stars, 3, "\(level.number) \(level.title)")
         }
     }
 

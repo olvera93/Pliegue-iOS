@@ -1,7 +1,7 @@
 import Foundation
 
 /// Punto o vector en unidades de hoja: el ancho de la hoja vale 1 y el alto, su proporción.
-public struct Vec2: Equatable, Hashable {
+public struct Vec2: Equatable, Hashable, Sendable {
     public var x: Float
     public var y: Float
 

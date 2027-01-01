@@ -31,6 +31,7 @@ final class Store {
         static let playerName = "player_name"
         static let nameAsked = "name_asked"
         static let puzzleStars = "puzzle_stars_c1"
+        static let endlessStars = "endless_stars"
     }
 
     private(set) var bestScore: Int
@@ -46,6 +47,8 @@ final class Store {
     /// Verdadero cuando ya se ofreció poner el nombre, para no insistir.
     private(set) var nameAsked: Bool
     private(set) var puzzleStars: [Int]
+    /// Estrellas de cada nivel de Sin fin ya resuelto.
+    private(set) var endlessStars: [Int]
 
     init() {
         let d = UserDefaults.standard
@@ -60,12 +63,15 @@ final class Store {
         playerName = d.string(forKey: Key.playerName) ?? ""
         nameAsked = d.bool(forKey: Key.nameAsked)
         puzzleStars = d.array(forKey: Key.puzzleStars) as? [Int] ?? []
+        endlessStars = d.array(forKey: Key.endlessStars) as? [Int] ?? []
     }
 
     func dailyBest(for dateKey: String) -> Int { dailyDate == dateKey ? dailyBest : 0 }
     func stars(for levelIndex: Int) -> Int { levelIndex < puzzleStars.count ? puzzleStars[levelIndex] : 0 }
     func isUnlocked(_ levelIndex: Int) -> Bool { levelIndex == 0 || stars(for: levelIndex - 1) > 0 }
     var totalStars: Int { puzzleStars.reduce(0, +) }
+    /// El nivel de Sin fin que toca jugar, contando desde 1.
+    var endlessLevel: Int { endlessStars.count + 1 }
 
     func recordGame(score: Int, daily: Bool, dateKey: String) -> RecordResult {
         let medal = Medal.forScore(score)
@@ -86,13 +92,22 @@ final class Store {
 
     /// Guarda las estrellas de una hoja si mejoran las anteriores.
     func recordPuzzle(levelIndex: Int, stars: Int) -> PuzzleRecord {
-        var list = puzzleStars
-        while list.count <= levelIndex { list.append(0) }
-        let previous = list[levelIndex]
-        list[levelIndex] = max(previous, stars)
-        puzzleStars = list
+        record(stars, at: levelIndex, in: \.puzzleStars)
+    }
+
+    func recordEndless(level: Int, stars: Int) -> PuzzleRecord {
+        record(stars, at: level - 1, in: \.endlessStars)
+    }
+
+    private func record(_ stars: Int, at index: Int, in key: ReferenceWritableKeyPath<Store, [Int]>) -> PuzzleRecord {
+        var list = self[keyPath: key]
+        while list.count <= index { list.append(0) }
+        let previous = list[index]
+        let best = max(previous, stars)
+        list[index] = best
+        self[keyPath: key] = list
         save()
-        return PuzzleRecord(stars: stars, bestStars: list[levelIndex], improved: stars > previous)
+        return PuzzleRecord(stars: stars, bestStars: best, improved: stars > previous)
     }
 
     func setSound(_ on: Bool) {
@@ -126,6 +141,7 @@ final class Store {
         medalsTotal = 0
         tutorialDone = false
         puzzleStars = []
+        endlessStars = []
         save()
     }
 
@@ -141,5 +157,6 @@ final class Store {
         defaults.set(playerName, forKey: Key.playerName)
         defaults.set(nameAsked, forKey: Key.nameAsked)
         defaults.set(puzzleStars, forKey: Key.puzzleStars)
+        defaults.set(endlessStars, forKey: Key.endlessStars)
     }
 }

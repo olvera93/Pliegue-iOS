@@ -81,6 +81,32 @@ public enum PuzzleSolver {
         return nil
     }
 
+    /// Verdadero si la hoja se puede resolver con ese número de dobleces o menos.
+    static func isSolvable(dots: [InkDot], holes: [Hole], stains: [Stain], within depth: Int) -> Bool {
+        guard depth > 0 else { return dots.isEmpty }
+        var search = Search(stains: stains)
+        return search.fold(dots: dots, holes: holes, depth: depth) != nil
+    }
+
+    /// Dobleces que gasta quien elige siempre el que más puntos encaja, o nil si se queda sin salida.
+    static func greedyFolds(dots: [InkDot], holes: [Hole], stains: [Stain]) -> Int? {
+        var (dots, holes, count) = (dots, holes, 0)
+        while !dots.isEmpty {
+            var best: [Match] = []
+            for d in dots {
+                for h in holes {
+                    let res = FoldResolver.resolve(dots: dots, holes: holes, stains: stains, fold: Fold(grab: d.pos, to: h.pos), perfectRatio: 0)
+                    if !res.stained && res.matches.count > best.count { best = res.matches }
+                }
+            }
+            if best.isEmpty { return nil }
+            dots.removeAll { d in best.contains { $0.dot.id == d.id } }
+            holes.removeAll { h in best.contains { $0.hole.id == h.id } }
+            count += 1
+        }
+        return count
+    }
+
     private struct Search {
         let stains: [Stain]
         /// Por cada grupo de puntos y huecos que quedan, los dobleces con los que ya se sabe que no alcanza.

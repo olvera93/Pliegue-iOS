@@ -33,6 +33,15 @@ struct Today {
     }
 }
 
+/// Lo que se está jugando, para poder repetirlo o pasar al siguiente.
+private enum Session: Equatable {
+    case timed(daily: Bool)
+    /// Posición en `Puzzle.levels`.
+    case puzzle(Int)
+    /// Número del nivel, desde 1.
+    case endless(Int)
+}
+
 enum HintStatus {
     case none
     /// Buscando el doblez o cargando el video.
@@ -79,8 +88,11 @@ final class GameModel {
     private let baseEngine = GameEngine()
     @ObservationIgnored private var engine = GameEngine()
     @ObservationIgnored private var history: [GameState] = []
-    @ObservationIgnored private var nextIsDaily = false
-    @ObservationIgnored private var nextPuzzle: Int?
+    private var session = Session.timed(daily: false)
+    /// La hoja de Sin fin que se está jugando.
+    private var endlessSheet: PuzzleLevel?
+    /// Hojas de Sin fin que se están creando o ya están listas, por número.
+    @ObservationIgnored private var sheets: [Int: Task<PuzzleLevel, Never>] = [:]
     @ObservationIgnored private var previewMatches = 0
     @ObservationIgnored private var link: CADisplayLink?
     private let proxy = DisplayLinkProxy()
@@ -94,40 +106,51 @@ final class GameModel {
     var config: GameConfig { engine.config }
 
     func level(for state: GameState) -> PuzzleLevel? {
-        guard let p = state.puzzle, p.levelIndex < Puzzle.levels.count else { return nil }
-        return Puzzle.levels[p.levelIndex]
+        guard let p = state.puzzle else { return nil }
+        return isEndless ? endlessSheet : Puzzle.levels[p.levelIndex]
+    }
+
+    var isEndless: Bool {
+        if case .endless = session { return true }
+        return false
+    }
+
+    /// Número del nivel de Sin fin que aún se está creando, si hay uno.
+    var preparingLevel: Int? {
+        if state == nil, case .endless(let number) = session { return number }
+        return nil
     }
 
     // MARK: - Sesiones
 
-    func newGame(daily: Bool) {
-        nextIsDaily = daily
-        nextPuzzle = nil
-        clearSession()
-    }
+    func newGame(daily: Bool) { begin(.timed(daily: daily)) }
 
-    func newPuzzle(_ index: Int) {
-        nextIsDaily = false
-        nextPuzzle = min(max(index, 0), Puzzle.levels.count - 1)
-        clearSession()
-    }
+    func newPuzzle(_ index: Int) { begin(.puzzle(min(max(index, 0), Puzzle.levels.count - 1))) }
 
-    func restart() {
-        if let p = state?.puzzle {
-            newPuzzle(p.levelIndex)
-        } else {
-            newGame(daily: state?.daily ?? nextIsDaily)
-        }
-    }
+    /// Sigue en el nivel de Sin fin que toca.
+    func newEndless() { begin(.endless(store.endlessLevel)) }
 
-    /// Pasa a la siguiente hoja del capítulo; devuelve false si no hay más.
+    func restart() { clearSession() }
+
+    /// Pasa a la siguiente hoja; devuelve false si era la última de los capítulos.
     func nextPuzzleLevel() -> Bool {
-        guard let i = state?.puzzle?.levelIndex, i < Puzzle.levels.count - 1 else { return false }
-        newPuzzle(i + 1)
+        switch session {
+        case .timed: return false
+        case .puzzle(let index):
+            guard index < Puzzle.levels.count - 1 else { return false }
+            newPuzzle(index + 1)
+        case .endless(let number): begin(.endless(number + 1))
+        }
         return true
     }
 
-    func leave() { clearSession() }
+    /// Al salir se olvida la sesión: una hoja que aún se esté creando ya no debe empezar sola.
+    func leave() { begin(.timed(daily: false)) }
+
+    private func begin(_ next: Session) {
+        session = next
+        clearSession()
+    }
 
     private func clearSession() {
         stopLoop()
@@ -143,20 +166,47 @@ final class GameModel {
     func ensureStarted(aspect: Float) {
         guard state == nil else { return }
         let first: GameState
-        if let p = nextPuzzle {
+        switch session {
+        case .puzzle(let index):
             engine = baseEngine
-            first = engine.startPuzzle(Puzzle.levels[p], index: p)
-        } else if nextIsDaily {
+            first = engine.startPuzzle(Puzzle.levels[index], index: index)
+        case .endless(let number):
+            guard let sheet = endlessSheet, sheet.number == number else {
+                prepareEndless(number)
+                return
+            }
+            engine = baseEngine
+            first = engine.startPuzzle(sheet, index: number - 1)
+        case .timed(daily: true):
             // Misma semilla, misma proporción y misma regla para todos ese día.
             let today = Today.now()
             engine = GameEngine(config: today.rule.apply(GameConfig()))
             first = engine.start(seed: today.seed, aspect: Daily.aspect, daily: true)
-        } else {
+        case .timed(daily: false):
             engine = baseEngine
             first = engine.start(seed: Int64.random(in: 1...Int64.max), aspect: min(max(aspect, 1.0), 2.2))
         }
         scoreFrom = 0
         apply(first)
+    }
+
+    /// Crea la hoja fuera del hilo principal y la empieza si el jugador sigue esperando ese nivel.
+    /// Después adelanta la siguiente, para que pasar de nivel sea inmediato.
+    private func prepareEndless(_ number: Int) {
+        sheets = sheets.filter { $0.key >= number }
+        Task { @MainActor [weak self] in
+            guard let sheet = await self?.sheet(number).value, let self, self.preparingLevel == number else { return }
+            self.endlessSheet = sheet
+            self.ensureStarted(aspect: Puzzle.aspect)
+            _ = self.sheet(number + 1)
+        }
+    }
+
+    private func sheet(_ number: Int) -> Task<PuzzleLevel, Never> {
+        if let known = sheets[number] { return known }
+        let task = Task.detached(priority: .userInitiated) { Endless.level(number) }
+        sheets[number] = task
+        return task
     }
 
     // MARK: - Gestos
@@ -290,7 +340,9 @@ final class GameModel {
     private func onFinished(_ final: GameState) {
         onEvent?(.finished)
         if let p = final.puzzle {
-            puzzleRecord = store.recordPuzzle(levelIndex: p.levelIndex, stars: p.stars)
+            puzzleRecord = isEndless
+                ? store.recordEndless(level: p.levelIndex + 1, stars: p.stars)
+                : store.recordPuzzle(levelIndex: p.levelIndex, stars: p.stars)
         } else {
             result = store.recordGame(score: final.score, daily: final.daily, dateKey: Today.now().key)
         }

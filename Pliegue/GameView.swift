@@ -43,7 +43,8 @@ struct GameView: View {
         if let state = model.state, let level = model.level(for: state), let puzzle = state.puzzle {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Puzle \(level.number)").font(.display(36)).foregroundStyle(p.ink)
+                    (model.isEndless ? Text("Nivel \(level.number)") : Text("Puzle \(level.number)"))
+                        .font(.display(36)).foregroundStyle(p.ink)
                     Text(loc(level.title)).font(.text(14)).foregroundStyle(p.quiet)
                 }
                 Spacer()
@@ -52,6 +53,13 @@ struct GameView: View {
                     Text("dobleces · objetivo \(level.par)").font(.text(12)).foregroundStyle(p.quiet)
                 }
             }
+            .padding(.top, 12)
+        } else if let number = model.preparingLevel {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Nivel \(number)").font(.display(36)).foregroundStyle(p.ink)
+                Text("Preparando la hoja…").font(.text(14)).foregroundStyle(p.quiet)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 12)
         } else {
             let state = model.state
@@ -108,7 +116,11 @@ struct GameView: View {
                     }
                     ToolButton(title: "Deshacer", icon: "arrow.uturn.backward", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
                     ToolButton(title: "Repetir", icon: "arrow.counterclockwise", action: model.restart)
-                    ToolButton(title: "Niveles", icon: "square.grid.3x3.fill", action: onExit)
+                    if model.isEndless {
+                        ToolButton(title: "Inicio", icon: "house.fill", action: onExit)
+                    } else {
+                        ToolButton(title: "Niveles", icon: "square.grid.3x3.fill", action: onExit)
+                    }
                 }
             }
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -172,10 +184,9 @@ struct GameView: View {
                 Group {
                     if let puzzle = state.puzzle, let level = model.level(for: state) {
                         PuzzleResultView(
-                            store: model.store, level: level, progress: puzzle,
-                            endsChapter: Puzzle.endsChapter(puzzle.levelIndex),
-                            hasNext: puzzle.levelIndex < Puzzle.levels.count - 1,
-                            onNext: { if !model.nextPuzzleLevel() { onExit() } },
+                            store: model.store, level: level, progress: puzzle, endless: model.isEndless,
+                            // Tras la última hoja de los capítulos, el juego sigue en Sin fin.
+                            onNext: { if !model.nextPuzzleLevel() { model.newEndless() } },
                             onRetry: model.restart,
                             onLevels: onExit
                         )
@@ -274,7 +285,7 @@ private struct SheetView: View {
         let appear = easeOut((now - model.layoutTime - delay) / 0.32)
 
         // Dedo fantasma: antes del primer doblez de la primera partida, y en la primera hoja de puzle.
-        let firstPuzzle = state.puzzle.map { $0.levelIndex == 0 && $0.moves == 0 } ?? false
+        let firstPuzzle = state.puzzle.map { $0.levelIndex == 0 && $0.moves == 0 && !model.isEndless } ?? false
         let showGhost = (state.phase == .ready && !tutorialDone) || (firstPuzzle && state.phase == .playing)
         var ghost: Vec2?
         var ghostAlpha: Float = 0
@@ -388,8 +399,7 @@ private struct PuzzleResultView: View {
     let store: Store
     let level: PuzzleLevel
     let progress: PuzzleProgress
-    let endsChapter: Bool
-    let hasNext: Bool
+    let endless: Bool
     let onNext: () -> Void
     let onRetry: () -> Void
     let onLevels: () -> Void
@@ -399,7 +409,7 @@ private struct PuzzleResultView: View {
         Overlay(opacity: 0.88) {
             VStack(spacing: 0) {
                 Praise(store: store, perfect: progress.stars == 3).padding(.bottom, 12)
-                Text("Puzle \(level.number) resuelto").font(.text(15, .medium)).foregroundStyle(p.quiet)
+                (endless ? Text("Nivel \(level.number) resuelto") : Text("Puzle \(level.number) resuelto")).font(.text(15, .medium)).foregroundStyle(p.quiet)
                 Text(loc(level.title)).font(.display(44)).foregroundStyle(p.ink).multilineTextAlignment(.center)
                 StarRow(filled: progress.stars, size: 44, spacing: 14).padding(.top, 24)
                 (progress.moves == 1
@@ -411,17 +421,23 @@ private struct PuzzleResultView: View {
                         .font(.text(15, .medium)).foregroundStyle(p.accent)
                 }
                 VStack(spacing: 16) {
-                    if endsChapter {
+                    if !endless && Puzzle.endsChapter(progress.levelIndex) {
                         Text("Capítulo completo").font(.text(18, .medium)).foregroundStyle(p.accent)
                     }
-                    if hasNext {
+                    if !endless && progress.levelIndex == Puzzle.levels.count - 1 {
+                        PillButton(title: "Seguir en Sin fin", icon: "infinity", action: onNext)
+                    } else {
                         PillButton(title: "Siguiente", icon: "arrow.right", action: onNext)
                     }
                 }
                 .padding(.top, 36)
                 HStack(spacing: 12) {
                     PillButton(title: "Repetir", icon: "arrow.counterclockwise", primary: false, action: onRetry)
-                    PillButton(title: "Niveles", icon: "square.grid.3x3.fill", primary: false, action: onLevels)
+                    if endless {
+                        PillButton(title: "Inicio", icon: "house.fill", primary: false, action: onLevels)
+                    } else {
+                        PillButton(title: "Niveles", icon: "square.grid.3x3.fill", primary: false, action: onLevels)
+                    }
                 }
                 .frame(maxWidth: PillButton.maxWidth)
                 .padding(.top, 12)

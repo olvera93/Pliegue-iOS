@@ -3,6 +3,8 @@ import XCTest
 
 final class PuzzleLevelsTests: XCTestCase {
     private let engine = GameEngine()
+    /// Las hojas de los capítulos y una muestra de Sin fin, con todos sus tipos y dificultades.
+    private static let sheets = Puzzle.levels + (1...60).map(Endless.level)
 
     /// Mínimo de dobleces para resolver una hoja. Un doblez útil siempre lleva un punto exactamente a
     /// un hueco, así que basta probar el pliegue de cada pareja (punto, hueco) que queda.
@@ -28,8 +30,8 @@ final class PuzzleLevelsTests: XCTestCase {
     }
 
     func testEveryLevelIsSolvableInExactlyItsPar() {
-        for (i, level) in Puzzle.levels.enumerated() {
-            XCTAssertEqual(minimumFolds(engine.startPuzzle(level, index: i)), level.par, "hoja \(level.number)")
+        for (i, level) in Self.sheets.enumerated() {
+            XCTAssertEqual(minimumFolds(engine.startPuzzle(level, index: i)), level.par, "\(level.number) \(level.title)")
         }
     }
 
@@ -44,14 +46,14 @@ final class PuzzleLevelsTests: XCTestCase {
 
     /// Margen con el borde y separación entre marcas, para que ninguna hoja quede ilegible.
     func testEveryLevelIsWellFormed() {
-        for level in Puzzle.levels {
-            XCTAssertEqual(level.dots.count, level.holes.count, "hoja \(level.number)")
+        for level in Self.sheets {
+            XCTAssertEqual(level.dots.count, level.holes.count, "\(level.number) \(level.title)")
             let points = level.dots + level.holes
             for (i, a) in points.enumerated() {
-                XCTAssertTrue((0.085...0.915).contains(a.x) && (0.085...1.415).contains(a.y), "hoja \(level.number)")
+                XCTAssertTrue((0.085...0.915).contains(a.x) && (0.085...1.415).contains(a.y), "\(level.number) \(level.title)")
                 for b in points[(i + 1)...] {
                     let dx = a.x - b.x, dy = a.y - b.y
-                    XCTAssertGreaterThan((dx * dx + dy * dy).squareRoot(), 0.19, "hoja \(level.number)")
+                    XCTAssertGreaterThan((dx * dx + dy * dy).squareRoot(), 0.19, "\(level.number) \(level.title)")
                 }
             }
         }
@@ -59,12 +61,12 @@ final class PuzzleLevelsTests: XCTestCase {
 
     /// Los huecos con vaivén no salen de la hoja ni tocan puntos, manchas u otros huecos.
     func testMovingHolesKeepClearOfEverything() {
-        for (i, level) in Puzzle.levels.enumerated() where !level.motions.isEmpty {
+        for (i, level) in Self.sheets.enumerated() where !level.motions.isEmpty {
             var state = engine.startPuzzle(level, index: i)
             for _ in 0..<60 {
                 state = engine.tick(state, dtMs: 100)
                 for hole in state.holes where hole.sway != nil {
-                    let name = "hoja \(level.number)"
+                    let name = "\(level.number) \(level.title)"
                     XCTAssertTrue((0.085...0.915).contains(hole.pos.x) && (0.085...1.415).contains(hole.pos.y), name)
                     for other in state.holes where other.id != hole.id {
                         XCTAssertGreaterThan(hole.pos.distance(to: other.pos), hole.radius + other.radius - 0.005, name)

@@ -43,6 +43,11 @@ struct RootView: View {
                             go(.game)
                         },
                         onPuzzles: { go(.puzzles) },
+                        onEndless: {
+                            model.newEndless()
+                            playingPuzzle = false
+                            go(.game)
+                        },
                         onSettings: { go(.settings) }
                     )
                 case .puzzles:
@@ -57,8 +62,9 @@ struct RootView: View {
                     )
                 case .game:
                     GameView(model: model) {
+                        let toPuzzles = playingPuzzle && !model.isEndless
                         model.leave()
-                        go(playingPuzzle ? .puzzles : .home)
+                        go(toPuzzles ? .puzzles : .home)
                     }
                 case .settings:
                     SettingsView(model: model, ads: ads) { go(.home) }

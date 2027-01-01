@@ -1,12 +1,12 @@
 /// Vaivén de un hueco: va y viene en línea recta, `by` a cada lado de su sitio.
-public struct HoleMotion {
+public struct HoleMotion: Sendable {
     /// Posición del hueco en `PuzzleLevel.holes`.
     public let hole: Int
     public let by: Vec2
 }
 
 /// Una hoja del modo Puzle, en unidades de hoja con proporción `Puzzle.aspect`.
-public struct PuzzleLevel {
+public struct PuzzleLevel: Sendable {
     public let number: Int
     public let title: String
     public let hint: String
