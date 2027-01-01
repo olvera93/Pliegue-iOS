@@ -5,13 +5,24 @@ struct HomeView: View {
     let model: GameModel
     let onPlay: (_ daily: Bool) -> Void
     let onPuzzles: () -> Void
+    let onEndless: () -> Void
     let onSettings: () -> Void
     @Environment(\.palette) private var p
 
     var body: some View {
+        // En pantallas bajas, o con letra grande, el contenido se desplaza en vez de cortarse.
+        GeometryReader { geo in
+            ScrollView {
+                content.frame(maxWidth: .infinity, minHeight: geo.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var content: some View {
         let store = model.store
         let today = Today.now()
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             Spacer()
             SheetIcon().frame(width: 112, height: 112)
             Text(verbatim: "pliegue").font(.display(72)).foregroundStyle(p.ink).padding(.top, 28)
@@ -22,13 +33,20 @@ struct HomeView: View {
                     .font(.text(15, .medium)).foregroundStyle(p.ink).padding(.top, 40)
             }
             VStack(spacing: 12) {
-                PillButton(title: "Jugar") { onPlay(false) }
-                PillButton(title: "Puzles", primary: false, action: onPuzzles)
-                PillButton(title: "Reto diario", primary: false) { onPlay(true) }
+                PillButton(title: "Jugar", icon: "play.fill") { onPlay(false) }
+                HStack(spacing: 12) {
+                    PillButton(title: "Puzles", icon: "square.grid.3x3.fill", primary: false, action: onPuzzles)
+                    PillButton(title: "Sin fin", icon: "infinity", primary: false, action: onEndless)
+                }
+                .frame(maxWidth: PillButton.maxWidth)
+                PillButton(title: "Reto diario", icon: "calendar", primary: false) { onPlay(true) }
                 Text("Hoy: \(loc(today.rule.name)) · \(loc(today.rule.description).lowercased())")
                     .font(.text(14)).foregroundStyle(p.quiet).multilineTextAlignment(.center)
                 if store.totalStars > 0 {
                     Text("Puzles: \(store.totalStars) de \(Puzzle.maxStars) estrellas").font(.text(14)).foregroundStyle(p.quiet)
+                }
+                if store.endlessLevel > 1 {
+                    Text("Sin fin: nivel \(store.endlessLevel)").font(.text(14)).foregroundStyle(p.quiet)
                 }
                 let dailyBest = store.dailyBest(for: today.key)
                 if dailyBest > 0 {
@@ -37,7 +55,7 @@ struct HomeView: View {
             }
             .padding(.top, 24)
             Spacer()
-            QuietButton(title: "Ajustes", action: onSettings)
+            SmallButton(title: "Ajustes", icon: "gearshape.fill", action: onSettings)
         }
         .padding(24)
     }

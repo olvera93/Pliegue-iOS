@@ -13,26 +13,33 @@ struct PuzzleSelectView: View {
         let store = model.store
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Puzles").font(.display(44)).foregroundStyle(p.ink).padding(.top, 16)
-                Text(loc(Puzzle.chapterName)).font(.text(16)).foregroundStyle(p.quiet)
+                HStack {
+                    Text("Puzles").font(.display(44)).foregroundStyle(p.ink)
+                    Spacer()
+                    SmallButton(title: "Inicio", icon: "house.fill", action: onBack)
+                }
+                .padding(.top, 16)
                 HStack(spacing: 8) {
                     StarRow(filled: 1, total: 1, size: 16)
                     Text("\(store.totalStars) de \(Puzzle.maxStars)").font(.text(15)).foregroundStyle(p.ink)
                 }
                 .padding(.top, 10)
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(Array(Puzzle.levels.enumerated()), id: \.offset) { index, level in
-                        LevelCell(level: level, stars: store.stars(for: index), unlocked: store.isUnlocked(index)) {
-                            onPlay(index)
+                ForEach(Puzzle.chapters, id: \.name) { chapter in
+                    Text(loc(chapter.name))
+                        .font(.text(16)).foregroundStyle(p.quiet)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.top, 28)
+                    LazyVGrid(columns: columns, spacing: 12) {
+                        ForEach(chapter.range, id: \.self) { index in
+                            LevelCell(level: Puzzle.levels[index], stars: store.stars(for: index), unlocked: store.isUnlocked(index)) {
+                                onPlay(index)
+                            }
                         }
                     }
+                    .padding(.top, 12)
                 }
-                .padding(.top, 24)
-                Text("Capítulo 2 · próximamente")
-                    .font(.text(14)).foregroundStyle(p.quiet)
-                    .frame(maxWidth: .infinity).padding(.top, 28)
-                QuietButton(title: "Volver", action: onBack)
-                    .frame(maxWidth: .infinity).padding(.top, 8)
+                SmallButton(title: "Inicio", icon: "house.fill", action: onBack)
+                    .frame(maxWidth: .infinity).padding(.top, 24)
             }
             .padding(24)
         }

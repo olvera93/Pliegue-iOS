@@ -66,6 +66,23 @@
         }
       }
     },
+    "Abanico": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éventail"
+          }
+        }
+      }
+    },
     "Agarra un borde y dobla la hoja": {
       "localizations": {
         "en": {
@@ -99,6 +116,55 @@
         }
       }
     },
+    "Ahora hacen falta tres dobleces": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now you need three folds"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenant, il faut trois plis"
+          }
+        }
+      }
+    },
+    "Ahora no": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas maintenant"
+          }
+        }
+      }
+    },
+    "Ahora no hay video disponible. Prueba más tarde.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No video available right now. Try again later."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune vidéo disponible pour l’instant. Réessaie plus tard."
+          }
+        }
+      }
+    },
     "Ajustes": {
       "localizations": {
         "en": {
@@ -111,6 +177,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Antes de doblar, imagina el final": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture the end before you fold"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagine la fin avant de plier"
+          }
+        }
+      }
+    },
+    "Aparece cuando resuelves una hoja. Se guarda solo en tu iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It appears when you solve a sheet. It’s stored only on your iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il apparaît quand tu résous une feuille. Il reste uniquement sur ton iPhone."
+          }
+        }
+      }
+    },
+    "Aparece un tercer color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A third color appears"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une troisième couleur apparaît"
+          }
+        }
+      }
+    },
+    "Arrastra del 1 al 2 y suelta cuando los huecos se iluminen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag from 1 to 2 and let go when the holes light up"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glisse du 1 au 2 et lâche quand les trous s’allument"
           }
         }
       }
@@ -198,6 +330,22 @@
         }
       }
     },
+    "Buscando una pista…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for a hint…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche d’un indice…"
+          }
+        }
+      }
+    },
     "Cada mancha decide un orden": {
       "extractionState": "manual",
       "localizations": {
@@ -211,6 +359,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chaque tache impose un ordre"
+          }
+        }
+      }
+    },
+    "Cada punto entra solo en el hueco de su color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each dot only fits the hole of its color"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque point n’entre que dans le trou de sa couleur"
+          }
+        }
+      }
+    },
+    "Cada punto tiene su pareja": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every dot has its partner"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque point a son partenaire"
+          }
+        }
+      }
+    },
+    "Cadena": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne"
+          }
+        }
+      }
+    },
+    "Caleidoscopio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaleidoscope"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaléidoscope"
           }
         }
       }
@@ -248,18 +464,53 @@
         }
       }
     },
-    "Capítulo 2 · próximamente": {
+    "Capítulo 2 · Cartón": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapter 2 · coming soon"
+            "value": "Chapter 2 · Card"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapitre 2 · bientôt"
+            "value": "Chapitre 2 · Carton"
+          }
+        }
+      }
+    },
+    "Capítulo 3 · Seda": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter 3 · Silk"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapitre 3 · Soie"
+          }
+        }
+      }
+    },
+    "Capítulo 4 · Vidrio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter 4 · Glass"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapitre 4 · Verre"
           }
         }
       }
@@ -276,6 +527,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chapitre terminé"
+          }
+        }
+      }
+    },
+    "Cartón doble": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double card"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double carton"
           }
         }
       }
@@ -297,6 +565,57 @@
         }
       }
     },
+    "Cinco pliegues": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five creases"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinq plis"
+          }
+        }
+      }
+    },
+    "Con manchas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stained"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des taches"
+          }
+        }
+      }
+    },
+    "Con tres manchas, el orden lo es todo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With three stains, order is everything"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec trois taches, l’ordre fait tout"
+          }
+        }
+      }
+    },
     "Continuar": {
       "localizations": {
         "en": {
@@ -309,6 +628,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuer"
+          }
+        }
+      }
+    },
+    "Contracorriente": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upstream"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À contre-courant"
+          }
+        }
+      }
+    },
+    "Costura": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seam"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couture"
+          }
+        }
+      }
+    },
+    "Cristal fino": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thin glass"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verre fin"
+          }
+        }
+      }
+    },
+    "Cuatro parejas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four pairs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre paires"
+          }
+        }
+      }
+    },
+    "Cuatro parejas y un solo camino": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four pairs and one way through"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre paires et un seul chemin"
+          }
+        }
+      }
+    },
+    "Cuatro pasos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four steps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre étapes"
+          }
+        }
+      }
+    },
+    "De vuelta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back again"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De retour"
           }
         }
       }
@@ -330,6 +768,22 @@
         }
       }
     },
+    "Desde aquí no hay salida: deshaz un doblez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No way out from here: undo a fold"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’issue d’ici : annule un pli"
+          }
+        }
+      }
+    },
     "Deshacer": {
       "localizations": {
         "en": {
@@ -341,7 +795,24 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler le pli"
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Dos colores": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two colors"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux couleurs"
           }
         }
       }
@@ -380,6 +851,40 @@
         }
       }
     },
+    "Dos huecos de color se mueven a la vez": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two colored holes move at once"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux trous de couleur bougent en même temps"
+          }
+        }
+      }
+    },
+    "Dos huecos se mueven a la vez": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two holes move at once"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux trous bougent en même temps"
+          }
+        }
+      }
+    },
     "Dos manchas": {
       "extractionState": "manual",
       "localizations": {
@@ -397,6 +902,57 @@
         }
       }
     },
+    "Dos manchas entre tres colores": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two stains among three colors"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux taches parmi trois couleurs"
+          }
+        }
+      }
+    },
+    "Dos manchas y un solo orden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two stains and a single order"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux taches et un seul ordre"
+          }
+        }
+      }
+    },
+    "Dos manchas: piensa en el orden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two stains: mind the order"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux taches : pense à l’ordre"
+          }
+        }
+      }
+    },
     "Dos parejas": {
       "extractionState": "manual",
       "localizations": {
@@ -410,6 +966,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deux paires"
+          }
+        }
+      }
+    },
+    "Dos sueltos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two loose ones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux isolés"
+          }
+        }
+      }
+    },
+    "Dos tríos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two trios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux trios"
+          }
+        }
+      }
+    },
+    "Dos tríos, una pareja y un punto suelto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two trios, a pair and a loose dot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux trios, une paire et un point isolé"
+          }
+        }
+      }
+    },
+    "El doblez más fácil no siempre va primero": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The easiest fold doesn’t always go first"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le pli le plus facile ne passe pas toujours en premier"
+          }
+        }
+      }
+    },
+    "El doblez que más encaja puede engañar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The fold that places the most can fool you"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le pli qui place le plus peut tromper"
           }
         }
       }
@@ -448,6 +1089,23 @@
         }
       }
     },
+    "En movimiento": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En mouvement"
+          }
+        }
+      }
+    },
     "Encajados": {
       "localizations": {
         "en": {
@@ -460,6 +1118,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Placés"
+          }
+        }
+      }
+    },
+    "Escondite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide and seek"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache-cache"
           }
         }
       }
@@ -477,6 +1152,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coins"
+          }
+        }
+      }
+    },
+    "Esta pide cinco dobleces": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This one takes five folds"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celle-ci demande cinq plis"
           }
         }
       }
@@ -545,6 +1237,23 @@
         }
       }
     },
+    "Filigrana": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filigree"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filigrane"
+          }
+        }
+      }
+    },
     "Gran pliegue": {
       "extractionState": "manual",
       "localizations": {
@@ -562,6 +1271,39 @@
         }
       }
     },
+    "Guardar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Hilo fino": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine thread"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fil fin"
+          }
+        }
+      }
+    },
     "Hoja %lld bloqueada": {
       "localizations": {
         "en": {
@@ -574,6 +1316,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feuille %lld verrouillée"
+          }
+        }
+      }
+    },
+    "Hoja grande": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big sheet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande feuille"
+          }
+        }
+      }
+    },
+    "Hoja lisa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean sheet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feuille lisse"
           }
         }
       }
@@ -628,6 +1404,74 @@
         }
       }
     },
+    "Huecos más pequeños: apunta bien": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smaller holes: aim carefully"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des trous plus petits : vise bien"
+          }
+        }
+      }
+    },
+    "Huecos pequeños y una mancha": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small holes and a stain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De petits trous et une tache"
+          }
+        }
+      }
+    },
+    "Huecos pequeños, tres colores y una mancha": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small holes, three colors and a stain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De petits trous, trois couleurs et une tache"
+          }
+        }
+      }
+    },
+    "Huecos pequeños: color y puntería": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small holes: color and aim"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De petits trous : couleur et précision"
+          }
+        }
+      }
+    },
     "Inicio": {
       "localizations": {
         "en": {
@@ -676,6 +1520,91 @@
         }
       }
     },
+    "La más difícil de estas diez": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hardest of these ten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La plus difficile de ces dix"
+          }
+        }
+      }
+    },
+    "Laberinto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maze"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labyrinthe"
+          }
+        }
+      }
+    },
+    "Las manchas deciden el orden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stains decide the order"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les taches décident de l’ordre"
+          }
+        }
+      }
+    },
+    "Llena los huecos y pinta el vidrio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill the holes and paint the glass"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplis les trous et peins le verre"
+          }
+        }
+      }
+    },
+    "Lo que parece encajar quizá no es de su color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What seems to fit may be the wrong color"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui semble aller n’a peut-être pas la bonne couleur"
+          }
+        }
+      }
+    },
     "Los huecos se mueven desde el principio": {
       "extractionState": "manual",
       "localizations": {
@@ -706,6 +1635,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les trois tiennent dans le même pli"
+          }
+        }
+      }
+    },
+    "Luz que pasa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passing light"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumière qui passe"
           }
         }
       }
@@ -840,6 +1786,23 @@
         }
       }
     },
+    "Mosaico": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosaic"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mosaïque"
+          }
+        }
+      }
+    },
     "NUEVO RÉCORD": {
       "localizations": {
         "en": {
@@ -856,6 +1819,38 @@
         }
       }
     },
+    "Nivel %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau %lld"
+          }
+        }
+      }
+    },
+    "Nivel %lld resuelto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld solved"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau %lld résolu"
+          }
+        }
+      }
+    },
     "Niveles": {
       "localizations": {
         "en": {
@@ -868,6 +1863,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "Niveaux"
+          }
+        }
+      }
+    },
+    "Nudo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nœud"
+          }
+        }
+      }
+    },
+    "Nueve puntos y tres manchas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nine dots and three stains"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuf points et trois taches"
+          }
+        }
+      }
+    },
+    "Nueve puntos, cinco dobleces y un vitral completo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nine dots, five folds and a whole window"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuf points, cinq plis et un vitrail complet"
+          }
+        }
+      }
+    },
+    "Ocho luces": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eight lights"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huit lumières"
+          }
+        }
+      }
+    },
+    "Ocho puntos en cuatro dobleces": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eight dots in four folds"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huit points en quatre plis"
+          }
+        }
+      }
+    },
+    "Ocho puntos en cuatro dobleces: mira bien el color": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eight dots in four folds: watch the color"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huit points en quatre plis : regarde bien la couleur"
           }
         }
       }
@@ -938,6 +2035,23 @@
         }
       }
     },
+    "Paciencia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patience"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patience"
+          }
+        }
+      }
+    },
     "Pausa": {
       "localizations": {
         "en": {
@@ -970,6 +2084,38 @@
         }
       }
     },
+    "Pista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice"
+          }
+        }
+      }
+    },
+    "Pista (ver video)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint (watch video)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice (voir une vidéo)"
+          }
+        }
+      }
+    },
     "Plata": {
       "extractionState": "manual",
       "localizations": {
@@ -987,6 +2133,39 @@
         }
       }
     },
+    "Pliegue final": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final fold"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pli final"
+          }
+        }
+      }
+    },
+    "Pon el dedo en el 1 y arrástralo hasta el 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put your finger on 1 and drag it to 2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pose le doigt sur le 1 et fais-le glisser jusqu’au 2"
+          }
+        }
+      }
+    },
     "Precisión": {
       "extractionState": "manual",
       "localizations": {
@@ -1000,6 +2179,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Précision"
+          }
+        }
+      }
+    },
+    "Preparando la hoja…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting the sheet ready…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation de la feuille…"
+          }
+        }
+      }
+    },
+    "Primer cristal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First pane"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premier vitrail"
           }
         }
       }
@@ -1038,6 +2250,22 @@
         }
       }
     },
+    "Privacidad de los anuncios": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad privacy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité des publicités"
+          }
+        }
+      }
+    },
     "Prueba con las diagonales": {
       "extractionState": "manual",
       "localizations": {
@@ -1051,6 +2279,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Essaie les diagonales"
+          }
+        }
+      }
+    },
+    "Pulso firme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steady hand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main sûre"
           }
         }
       }
@@ -1136,6 +2381,23 @@
         }
       }
     },
+    "Reflejo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflection"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflet"
+          }
+        }
+      }
+    },
     "Regla de hoy: %@": {
       "localizations": {
         "en": {
@@ -1184,6 +2446,23 @@
         }
       }
     },
+    "Respiro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breather"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
     "Reto diario": {
       "localizations": {
         "en": {
@@ -1212,6 +2491,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Défi du jour · %@"
+          }
+        }
+      }
+    },
+    "Rosetón": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rose window"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rosace"
           }
         }
       }
@@ -1296,6 +2592,22 @@
         }
       }
     },
+    "Seguir en Sin fin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue in Endless"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer en Sans fin"
+          }
+        }
+      }
+    },
     "Seis puntos, la menor cantidad de dobleces": {
       "extractionState": "manual",
       "localizations": {
@@ -1309,6 +2621,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Six points, le moins de plis possible"
+          }
+        }
+      }
+    },
+    "Señuelo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leurre"
+          }
+        }
+      }
+    },
+    "Siete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seven"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sept"
+          }
+        }
+      }
+    },
+    "Siete puntos de tres colores": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seven dots in three colors"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sept points de trois couleurs"
+          }
+        }
+      }
+    },
+    "Siete puntos, dos manchas, un solo camino": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seven dots, two stains, one way through"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sept points, deux taches, un seul chemin"
+          }
+        }
+      }
+    },
+    "Sigue hasta el 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep going to 2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue jusqu’au 2"
           }
         }
       }
@@ -1329,6 +2725,38 @@
         }
       }
     },
+    "Sin fin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans fin"
+          }
+        }
+      }
+    },
+    "Sin fin: nivel %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endless: level %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans fin : niveau %lld"
+          }
+        }
+      }
+    },
     "Solo 30 segundos": {
       "extractionState": "manual",
       "localizations": {
@@ -1342,6 +2770,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seulement 30 secondes"
+          }
+        }
+      }
+    },
+    "Solo hay un camino hasta el final": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is only one way to the end"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a qu’un chemin jusqu’à la fin"
           }
         }
       }
@@ -1379,6 +2824,56 @@
         }
       }
     },
+    "Suelta cuando los huecos se iluminen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let go when the holes light up"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lâche quand les trous s’allument"
+          }
+        }
+      }
+    },
+    "Tela densa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dense cloth"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étoffe dense"
+          }
+        }
+      }
+    },
+    "Telaraña": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobweb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toile d’araignée"
+          }
+        }
+      }
+    },
     "Tinta fresca": {
       "extractionState": "manual",
       "localizations": {
@@ -1412,6 +2907,40 @@
         }
       }
     },
+    "Todo lo que aprendiste, en una hoja": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything you learned, on one sheet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ce que tu as appris, sur une feuille"
+          }
+        }
+      }
+    },
+    "Tres colores": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three colors"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois couleurs"
+          }
+        }
+      }
+    },
     "Tres de golpe": {
       "extractionState": "manual",
       "localizations": {
@@ -1425,6 +2954,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trois d’un coup"
+          }
+        }
+      }
+    },
+    "Tres manchas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three stains"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois taches"
+          }
+        }
+      }
+    },
+    "Tres parejas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three pairs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois paires"
           }
         }
       }
@@ -1463,6 +3026,22 @@
         }
       }
     },
+    "Tu nombre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton prénom"
+          }
+        }
+      }
+    },
     "Un doblez puede llevar varios puntos": {
       "localizations": {
         "en": {
@@ -1495,6 +3074,40 @@
         }
       }
     },
+    "Un hueco de color se mueve: suelta cuando pase": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A colored hole moves: let go as it passes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trou de couleur bouge : lâche quand il passe"
+          }
+        }
+      }
+    },
+    "Un hueco se mueve: suelta cuando pase": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One hole moves: let go as it passes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trou bouge : lâche quand il passe"
+          }
+        }
+      }
+    },
     "Un solo doblez puede llevar varios puntos": {
       "extractionState": "manual",
       "localizations": {
@@ -1512,6 +3125,40 @@
         }
       }
     },
+    "Un trío escondido entre parejas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A trio hidden among pairs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trio caché parmi les paires"
+          }
+        }
+      }
+    },
+    "Un trío y dos parejas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A trio and two pairs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trio et deux paires"
+          }
+        }
+      }
+    },
     "Un trío y una pareja": {
       "extractionState": "manual",
       "localizations": {
@@ -1525,6 +3172,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un trio et une paire"
+          }
+        }
+      }
+    },
+    "Un trío, dos parejas y dos manchas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A trio, two pairs and two stains"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trio, deux paires et deux taches"
+          }
+        }
+      }
+    },
+    "Un trío, una pareja y dos puntos sueltos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A trio, a pair and two loose dots"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trio, une paire et deux points isolés"
+          }
+        }
+      }
+    },
+    "Una hoja tranquila para tomar aire": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A calm sheet to catch your breath"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une feuille tranquille pour souffler"
           }
         }
       }
@@ -1579,6 +3277,23 @@
         }
       }
     },
+    "Una mancha vigila a tres parejas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One stain watches three pairs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une tache surveille trois paires"
+          }
+        }
+      }
+    },
     "Vibración": {
       "localizations": {
         "en": {
@@ -1595,18 +3310,36 @@
         }
       }
     },
-    "Volver": {
+    "Vigía": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back"
+            "value": "Lookout"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour"
+            "value": "Vigie"
+          }
+        }
+      }
+    },
+    "Vitral": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stained glass"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitrail"
           }
         }
       }
@@ -1707,6 +3440,70 @@
         }
       }
     },
+    "ver video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "watch video"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voir une vidéo"
+          }
+        }
+      }
+    },
+    "¡Ahora suelta!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now let go!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lâche maintenant !"
+          }
+        }
+      }
+    },
+    "¡Bien hecho!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bien joué !"
+          }
+        }
+      }
+    },
+    "¡Bien hecho, %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done, %@!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bien joué, %@ !"
+          }
+        }
+      }
+    },
     "¡Perfecto!": {
       "localizations": {
         "en": {
@@ -1723,6 +3520,22 @@
         }
       }
     },
+    "¡Perfecto, %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect, %@!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parfait, %@ !"
+          }
+        }
+      }
+    },
     "¿Borrar el récord, las medallas y las estrellas?": {
       "localizations": {
         "en": {
@@ -1735,6 +3548,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Effacer le record, les médailles et les étoiles ?"
+          }
+        }
+      }
+    },
+    "¿Cómo te llamas?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s your name?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment tu t’appelles ?"
           }
         }
       }

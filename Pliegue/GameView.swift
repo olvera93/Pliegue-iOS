@@ -27,7 +27,7 @@ struct GameView: View {
                     footer
                 }
                 .padding(.horizontal, 20)
-                overlays
+                overlays(now)
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -43,7 +43,8 @@ struct GameView: View {
         if let state = model.state, let level = model.level(for: state), let puzzle = state.puzzle {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Puzle \(level.number)").font(.display(36)).foregroundStyle(p.ink)
+                    (model.isEndless ? Text("Nivel \(level.number)") : Text("Puzle \(level.number)"))
+                        .font(.display(36)).foregroundStyle(p.ink)
                     Text(loc(level.title)).font(.text(14)).foregroundStyle(p.quiet)
                 }
                 Spacer()
@@ -52,6 +53,13 @@ struct GameView: View {
                     Text("dobleces · objetivo \(level.par)").font(.text(12)).foregroundStyle(p.quiet)
                 }
             }
+            .padding(.top, 12)
+        } else if let number = model.preparingLevel {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Nivel \(number)").font(.display(36)).foregroundStyle(p.ink)
+                Text("Preparando la hoja…").font(.text(14)).foregroundStyle(p.quiet)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 12)
         } else {
             let state = model.state
@@ -94,18 +102,29 @@ struct GameView: View {
     @ViewBuilder
     private var footer: some View {
         if let state = model.state, let level = model.level(for: state) {
-            VStack(spacing: 4) {
-                Text(state.lastOutcome?.stained == true ? String(localized: "Una mancha bloquea ese doblez") : loc(level.hint))
+            VStack(spacing: 8) {
+                // Alto fijo: si el texto pasa a dos líneas a mitad de un doblez, la hoja no se mueve.
+                Text(puzzleMessage(state, level))
                     .font(.text(16, .medium))
                     .foregroundStyle(p.ink)
                     .multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.8)
+                    .frame(height: 42)
                 HStack(spacing: 8) {
-                    QuietButton(title: "Deshacer", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
-                    QuietButton(title: "Reiniciar", action: model.restart)
-                    QuietButton(title: "Niveles", action: onExit)
+                    if HintAds.isAvailable {
+                        HintButton(enabled: state.phase == .playing && model.hint == nil && model.hintStatus != .loading, action: model.requestHint)
+                    }
+                    ToolButton(title: "Deshacer", icon: "arrow.uturn.backward", enabled: model.undoCount > 0 && state.phase == .playing, action: model.undo)
+                    ToolButton(title: "Repetir", icon: "arrow.counterclockwise", action: model.restart)
+                    if model.isEndless {
+                        ToolButton(title: "Inicio", icon: "house.fill", action: onExit)
+                    } else {
+                        ToolButton(title: "Niveles", icon: "square.grid.3x3.fill", action: onExit)
+                    }
                 }
             }
-            .padding(.bottom, 4)
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+            .padding(.bottom, 8)
         } else {
             Text(hint)
                 .font(.text(17, .medium))
@@ -114,6 +133,27 @@ struct GameView: View {
                 .frame(height: 56)
                 .animation(.easeInOut(duration: 0.3), value: hint)
         }
+    }
+
+    private func puzzleMessage(_ state: GameState, _ level: PuzzleLevel) -> String {
+        if let hint = model.hint {
+            let moving = state.hasMovingHoles
+            if state.drag == nil {
+                return moving
+                    ? String(localized: "Arrastra del 1 al 2 y suelta cuando los huecos se iluminen")
+                    : String(localized: "Pon el dedo en el 1 y arrástralo hasta el 2")
+            }
+            if hint.isReady(model.preview(state)) { return String(localized: "¡Ahora suelta!") }
+            return moving ? String(localized: "Suelta cuando los huecos se iluminen") : String(localized: "Sigue hasta el 2")
+        }
+        switch model.hintStatus {
+        case .loading: return String(localized: "Buscando una pista…")
+        case .deadEnd: return String(localized: "Desde aquí no hay salida: deshaz un doblez")
+        case .unavailable: return String(localized: "Ahora no hay video disponible. Prueba más tarde.")
+        case .none: break
+        }
+        if state.lastOutcome?.stained == true { return String(localized: "Una mancha bloquea ese doblez") }
+        return loc(level.hint)
     }
 
     private var hint: String {
@@ -129,32 +169,36 @@ struct GameView: View {
     // MARK: - Capas
 
     @ViewBuilder
-    private var overlays: some View {
+    private func overlays(_ now: TimeInterval) -> some View {
         if let state = model.state {
+            // El vitral terminado se ve entero un momento antes de que salga el resultado.
+            let admire = state.isGlass ? 1.5 : 0
+            let sinceEnd = now - model.foldTime
             if state.phase == .paused {
                 Overlay(opacity: 0.94) {
                     VStack(spacing: 12) {
                         Text("Pausa").font(.display(48)).foregroundStyle(p.ink).padding(.bottom, 16)
-                        PillButton(title: "Continuar", action: model.resume)
-                        PillButton(title: "Reiniciar", primary: false, action: model.restart)
-                        QuietButton(title: "Salir", action: onExit)
+                        PillButton(title: "Continuar", icon: "play.fill", action: model.resume)
+                        PillButton(title: "Reiniciar", icon: "arrow.counterclockwise", primary: false, action: model.restart)
+                        PillButton(title: "Salir", icon: "house.fill", primary: false, action: onExit)
                     }
                 }
-            } else if state.phase == .finished {
+            } else if state.phase == .finished && sinceEnd >= admire {
                 Group {
                     if let puzzle = state.puzzle, let level = model.level(for: state) {
                         PuzzleResultView(
-                            level: level, progress: puzzle, improved: model.puzzleRecord?.improved == true,
-                            hasNext: puzzle.levelIndex < Puzzle.levels.count - 1,
-                            onNext: { if !model.nextPuzzleLevel() { onExit() } },
+                            store: model.store, level: level, progress: puzzle, endless: model.isEndless,
+                            // Tras la última hoja de los capítulos, el juego sigue en Sin fin.
+                            onNext: { if !model.nextPuzzleLevel() { model.newEndless() } },
                             onRetry: model.restart,
                             onLevels: onExit
                         )
                     } else {
-                        ResultView(state: state, result: model.result, onAgain: model.restart, onHome: onExit)
+                        ResultView(store: model.store, state: state, result: model.result, onAgain: model.restart, onHome: onExit)
                     }
                 }
                 .transition(.opacity)
+                .opacity(state.isGlass ? clamp01((sinceEnd - admire) / 0.4) : 1)
             }
         }
     }
@@ -174,12 +218,19 @@ private struct SheetView: View {
     var body: some View {
         GeometryReader { geo in
             let rect = SheetRect.fit(geo.size, aspect: state.aspect)
-            let visuals = makeVisuals()
-            let preview = model.preview(state)
+            let demo = hintDemo()
+            let visuals = makeVisuals(demo)
+            let shown = demo?.state ?? state
+            let preview = model.preview(shown)
             let config = model.config
+            // El dibujo sobresale un poco para no cortar las marcas que quedan junto al borde.
+            let bleed: CGFloat = 20
             Canvas { ctx, _ in
-                SheetRenderer.draw(ctx, state: state, preview: preview, visuals: visuals, palette: p, rect: rect, config: config)
+                var inner = ctx
+                inner.translateBy(x: bleed, y: bleed)
+                SheetRenderer.draw(inner, state: shown, preview: preview, visuals: visuals, palette: p, rect: rect, config: config)
             }
+            .padding(-bleed)
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
@@ -199,7 +250,36 @@ private struct SheetView: View {
         }
     }
 
-    private func makeVisuals() -> SheetVisuals {
+    private struct HintDemo {
+        let state: GameState
+        let finger: Vec2
+        let alpha: Float
+    }
+
+    /// Con una pista a la vista y sin el dedo en la hoja, la hoja enseña el doblez ella sola, en bucle:
+    /// el dedo se posa en el 1, dobla hasta el 2, espera un momento y la hoja vuelve a su sitio.
+    private func hintDemo() -> HintDemo? {
+        guard let gesture = model.hint?.gesture, state.phase == .playing, state.drag == nil else { return nil }
+        let release = 2.2
+        let t: Double
+        if state.hasMovingHoles {
+            // Los huecos pasan por su sitio cada media vuelta: el dedo se levanta justo entonces.
+            let half = Double(model.config.swayPeriodMs) / 2000
+            t = (Double(state.elapsedMs) / 1000 + release).truncatingRemainder(dividingBy: half)
+        } else {
+            t = max(0, now - model.hintStart).truncatingRemainder(dividingBy: 3.6)
+        }
+        // La primera vuelta empieza desde el principio.
+        guard now - t >= model.hintStart else { return nil }
+        let folded = t < release ? easeInOut((t - 0.4) / 1.1) : 1 - easeInOut((t - release - 0.3) / 0.3)
+        let finger = lerp(gesture.grab, gesture.to, Float(folded))
+        var demo = state
+        demo.drag = Fold(grab: gesture.grab, to: finger)
+        let alpha = clamp01(t / 0.3) * (1 - clamp01((t - release) / 0.2))
+        return HintDemo(state: demo, finger: finger, alpha: Float(alpha))
+    }
+
+    private func makeVisuals(_ demo: HintDemo?) -> SheetVisuals {
         let hasOutcome = state.lastOutcome != nil
         let sinceFold = now - model.foldTime
         // La solapa se queda doblada 0,11 s y se despliega en 0,22 s.
@@ -209,7 +289,7 @@ private struct SheetView: View {
         let appear = easeOut((now - model.layoutTime - delay) / 0.32)
 
         // Dedo fantasma: antes del primer doblez de la primera partida, y en la primera hoja de puzle.
-        let firstPuzzle = state.puzzle.map { $0.levelIndex == 0 && $0.moves == 0 } ?? false
+        let firstPuzzle = state.puzzle.map { $0.levelIndex == 0 && $0.moves == 0 && !model.isEndless } ?? false
         let showGhost = (state.phase == .ready && !tutorialDone) || (firstPuzzle && state.phase == .playing)
         var ghost: Vec2?
         var ghostAlpha: Float = 0
@@ -222,7 +302,12 @@ private struct SheetView: View {
             ghost = lerp(Vec2(0.02, y), Vec2(endX, y), eased)
             ghostAlpha = Float(clamp01(t / 0.12) * (1 - clamp01((t - 0.8) / 0.15)))
         }
-        return SheetVisuals(foldK: Float(foldK), burst: Float(burst), appear: Float(appear), ghost: ghost, ghostAlpha: ghostAlpha)
+        if model.hint != nil {
+            ghost = demo?.finger
+            ghostAlpha = demo?.alpha ?? 0
+        }
+        return SheetVisuals(foldK: Float(foldK), burst: Float(burst), appear: Float(appear), ghost: ghost, ghostAlpha: ghostAlpha,
+                            hint: model.hint?.gesture, hintDragging: state.drag != nil)
     }
 }
 
@@ -258,6 +343,7 @@ private struct Overlay<Content: View>: View {
 }
 
 private struct ResultView: View {
+    let store: Store
     let state: GameState
     let result: RecordResult?
     let onAgain: () -> Void
@@ -268,6 +354,9 @@ private struct ResultView: View {
         // Translúcida: detrás queda la hoja con todas las marcas de pliegue de la partida.
         Overlay(opacity: 0.86) {
             VStack(spacing: 0) {
+                if result?.newBest == true || Medal.forScore(state.score) != nil {
+                    Praise(store: store, perfect: false).padding(.bottom, 12)
+                }
                 if result?.newBest == true {
                     (state.daily ? Text("MEJOR DEL DÍA") : Text("NUEVO RÉCORD"))
                         .font(.text(14, .semibold)).tracking(3).foregroundStyle(p.accent)
@@ -296,8 +385,8 @@ private struct ResultView: View {
                     }
                 }
                 .padding(.top, 24)
-                PillButton(title: "Otra vez", action: onAgain).padding(.top, 36)
-                QuietButton(title: "Inicio", action: onHome).padding(.top, 8)
+                PillButton(title: "Otra vez", icon: "arrow.counterclockwise", action: onAgain).padding(.top, 28)
+                PillButton(title: "Inicio", icon: "house.fill", primary: false, action: onHome).padding(.top, 12)
             }
         }
     }
@@ -311,19 +400,20 @@ private struct ResultView: View {
 }
 
 private struct PuzzleResultView: View {
+    let store: Store
     let level: PuzzleLevel
     let progress: PuzzleProgress
-    let improved: Bool
-    let hasNext: Bool
+    let endless: Bool
     let onNext: () -> Void
     let onRetry: () -> Void
     let onLevels: () -> Void
     @Environment(\.palette) private var p
 
     var body: some View {
-        Overlay(opacity: 0.88) {
+        Overlay(opacity: level.colors.isEmpty ? 0.88 : 0.82) {
             VStack(spacing: 0) {
-                Text("Puzle \(level.number) resuelto").font(.text(15, .medium)).foregroundStyle(p.quiet)
+                Praise(store: store, perfect: progress.stars == 3).padding(.bottom, 12)
+                (endless ? Text("Nivel \(level.number) resuelto") : Text("Puzle \(level.number) resuelto")).font(.text(15, .medium)).foregroundStyle(p.quiet)
                 Text(loc(level.title)).font(.display(44)).foregroundStyle(p.ink).multilineTextAlignment(.center)
                 StarRow(filled: progress.stars, size: 44, spacing: 14).padding(.top, 24)
                 (progress.moves == 1
@@ -333,19 +423,28 @@ private struct PuzzleResultView: View {
                 if progress.stars < 3 {
                     (level.par == 1 ? Text("Se puede en \(level.par) doblez") : Text("Se puede en \(level.par) dobleces"))
                         .font(.text(15, .medium)).foregroundStyle(p.accent)
-                } else if improved {
-                    Text("¡Perfecto!").font(.text(15, .medium)).foregroundStyle(p.accent)
                 }
-                Group {
-                    if hasNext {
-                        PillButton(title: "Siguiente", action: onNext)
-                    } else {
+                VStack(spacing: 16) {
+                    if !endless && Puzzle.endsChapter(progress.levelIndex) {
                         Text("Capítulo completo").font(.text(18, .medium)).foregroundStyle(p.accent)
+                    }
+                    if !endless && progress.levelIndex == Puzzle.levels.count - 1 {
+                        PillButton(title: "Seguir en Sin fin", icon: "infinity", action: onNext)
+                    } else {
+                        PillButton(title: "Siguiente", icon: "arrow.right", action: onNext)
                     }
                 }
                 .padding(.top, 36)
-                PillButton(title: "Repetir", primary: false, action: onRetry).padding(.top, 10)
-                QuietButton(title: "Niveles", action: onLevels).padding(.top, 4)
+                HStack(spacing: 12) {
+                    PillButton(title: "Repetir", icon: "arrow.counterclockwise", primary: false, action: onRetry)
+                    if endless {
+                        PillButton(title: "Inicio", icon: "house.fill", primary: false, action: onLevels)
+                    } else {
+                        PillButton(title: "Niveles", icon: "square.grid.3x3.fill", primary: false, action: onLevels)
+                    }
+                }
+                .frame(maxWidth: PillButton.maxWidth)
+                .padding(.top, 12)
             }
         }
     }

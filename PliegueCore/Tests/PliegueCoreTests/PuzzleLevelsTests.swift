@@ -3,6 +3,8 @@ import XCTest
 
 final class PuzzleLevelsTests: XCTestCase {
     private let engine = GameEngine()
+    /// Las hojas de los capítulos y una muestra de Sin fin, con todos sus tipos y dificultades.
+    private static let sheets = Puzzle.levels + (1...60).map(Endless.level)
 
     /// Mínimo de dobleces para resolver una hoja. Un doblez útil siempre lleva un punto exactamente a
     /// un hueco, así que basta probar el pliegue de cada pareja (punto, hueco) que queda.
@@ -28,9 +30,65 @@ final class PuzzleLevelsTests: XCTestCase {
     }
 
     func testEveryLevelIsSolvableInExactlyItsPar() {
-        for (i, level) in Puzzle.levels.enumerated() {
-            XCTAssertEqual(minimumFolds(engine.startPuzzle(level, index: i)), level.par, "hoja \(level.number)")
+        for (i, level) in Self.sheets.enumerated() {
+            XCTAssertEqual(minimumFolds(engine.startPuzzle(level, index: i)), level.par, "\(level.number) \(level.title)")
         }
+    }
+
+    func testChaptersCoverEveryLevelInOrder() {
+        XCTAssertEqual(Puzzle.chapters.flatMap { Array($0.range) }, Array(Puzzle.levels.indices))
+        XCTAssertEqual(Puzzle.levels.map(\.number), Array(1...Puzzle.levels.count))
+        XCTAssertTrue(Puzzle.endsChapter(11))
+        XCTAssertFalse(Puzzle.endsChapter(12))
+        XCTAssertTrue(Puzzle.endsChapter(23))
+        XCTAssertTrue(Puzzle.endsChapter(35))
+        XCTAssertTrue(Puzzle.endsChapter(47))
+    }
+
+    /// Margen con el borde y separación entre marcas, para que ninguna hoja quede ilegible.
+    func testEveryLevelIsWellFormed() {
+        for level in Self.sheets {
+            XCTAssertEqual(level.dots.count, level.holes.count, "\(level.number) \(level.title)")
+            let points = level.dots + level.holes
+            for (i, a) in points.enumerated() {
+                XCTAssertTrue((0.085...0.915).contains(a.x) && (0.085...1.415).contains(a.y), "\(level.number) \(level.title)")
+                for b in points[(i + 1)...] {
+                    let dx = a.x - b.x, dy = a.y - b.y
+                    XCTAssertGreaterThan((dx * dx + dy * dy).squareRoot(), 0.19, "\(level.number) \(level.title)")
+                }
+            }
+        }
+    }
+
+    /// Los huecos con vaivén no salen de la hoja ni tocan puntos, manchas u otros huecos.
+    func testMovingHolesKeepClearOfEverything() {
+        for (i, level) in Self.sheets.enumerated() where !level.motions.isEmpty {
+            var state = engine.startPuzzle(level, index: i)
+            for _ in 0..<60 {
+                state = engine.tick(state, dtMs: 100)
+                for hole in state.holes where hole.sway != nil {
+                    let name = "\(level.number) \(level.title)"
+                    XCTAssertTrue((0.085...0.915).contains(hole.pos.x) && (0.085...1.415).contains(hole.pos.y), name)
+                    for other in state.holes where other.id != hole.id {
+                        XCTAssertGreaterThan(hole.pos.distance(to: other.pos), hole.radius + other.radius - 0.005, name)
+                    }
+                    for dot in state.dots { XCTAssertGreaterThan(hole.pos.distance(to: dot.pos), hole.radius + 0.035, name) }
+                    for stain in state.stains { XCTAssertGreaterThan(hole.pos.distance(to: stain.pos), hole.radius + stain.radius - 0.005, name) }
+                }
+            }
+        }
+    }
+
+    /// El vaivén vuelve a su sitio cada período y un doblez fuera de tiempo no encaja.
+    func testMovingHoleNeedsTheRightMoment() throws {
+        let index = try XCTUnwrap(Puzzle.levels.firstIndex { !$0.motions.isEmpty })
+        let start = engine.startPuzzle(Puzzle.levels[index], index: index)
+        let hole = try XCTUnwrap(start.holes.first { $0.sway != nil })
+        let period = engine.config.swayPeriodMs
+        let far = try XCTUnwrap(engine.tick(start, dtMs: period / 4).holes.first { $0.id == hole.id })
+        XCTAssertGreaterThan(far.pos.distance(to: hole.pos), hole.radius * 2)
+        let back = try XCTUnwrap(engine.tick(start, dtMs: period).holes.first { $0.id == hole.id })
+        XCTAssertLessThan(back.pos.distance(to: hole.pos), 0.001)
     }
 
     func testStainRejectsTheFoldAndItDoesNotCount() throws {

@@ -8,10 +8,10 @@ Agarra cualquier borde de la hoja y arrástralo para doblarla. Al soltar, los pu
 
 ## Preguntas frecuentes
 
-- **¿Necesito internet?** No. Pliegue funciona sin conexión.
+- **¿Necesito internet?** Solo para ver un video y recibir una pista. Todo lo demás funciona sin conexión.
 - **¿Dónde se guarda mi progreso?** Solo en tu iPhone. Si borras la app, se pierde.
 - **¿Cómo reinicio mi progreso?** En *Ajustes > Borrar récord y progreso*.
-- **¿Tiene compras o anuncios?** No.
+- **¿Tiene compras o anuncios?** No tiene compras. Los anuncios son voluntarios: un video a cambio de una pista, solo si tú lo pides.
 
 ---
 
@@ -25,10 +25,10 @@ Grab any edge of the sheet and drag to fold it. When you let go, ink dots that l
 
 ## FAQ
 
-- **Do I need the internet?** No. Pliegue works offline.
+- **Do I need the internet?** Only to watch a video and get a hint. Everything else works offline.
 - **Where is my progress saved?** Only on your iPhone. Deleting the app deletes it.
 - **How do I reset my progress?** In *Settings > Erase record and progress*.
-- **Are there purchases or ads?** No.
+- **Are there purchases or ads?** No purchases. Ads are optional: one video in exchange for a hint, only if you ask for it.
 
 ---
 
@@ -42,7 +42,7 @@ Saisis n’importe quel bord de la feuille et fais-le glisser pour la plier. Qua
 
 ## Questions fréquentes
 
-- **Faut-il internet ?** Non. Pliegue fonctionne hors ligne.
+- **Faut-il internet ?** Seulement pour voir une vidéo et recevoir un indice. Tout le reste fonctionne hors ligne.
 - **Où est enregistrée ma progression ?** Uniquement sur ton iPhone. Supprimer l’app la supprime.
 - **Comment réinitialiser ma progression ?** Dans *Réglages > Effacer le record et la progression*.
-- **Y a-t-il des achats ou des publicités ?** Non.
+- **Y a-t-il des achats ou des publicités ?** Aucun achat. Les publicités sont facultatives : une vidéo en échange d’un indice, seulement si tu la demandes.

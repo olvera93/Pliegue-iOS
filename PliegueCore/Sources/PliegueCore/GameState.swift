@@ -1,6 +1,14 @@
 public struct InkDot: Equatable, Hashable {
     public let id: Int
     public var pos: Vec2
+    /// En las hojas de vidrio, el color: solo entra en un hueco igual. Nil en las de papel.
+    public var color: Int? = nil
+}
+
+/// Vaivén de un hueco del modo Puzle alrededor de su sitio.
+public struct Sway: Equatable {
+    public let home: Vec2
+    public let by: Vec2
 }
 
 public struct Hole: Equatable {
@@ -9,6 +17,19 @@ public struct Hole: Equatable {
     public var radius: Float
     /// Velocidad en unidades de hoja por segundo; cero si el hueco no deriva.
     public var drift: Vec2 = .zero
+    public var sway: Sway? = nil
+    public var color: Int? = nil
+
+    /// Su sitio en la hoja, aunque ahora mismo esté en otro punto del vaivén.
+    public var home: Vec2 { sway?.home ?? pos }
+}
+
+/// Trozo de vidrio pintado: la zona de la hoja que queda más cerca del hueco que se llenó que de
+/// cualquier otro. Cuando se llenan todos, los trozos cubren la hoja entera y forman un vitral.
+public struct Pane: Equatable {
+    public let color: Int
+    public let center: Vec2
+    public let shape: [Vec2]
 }
 
 public struct Stain: Equatable {
@@ -70,6 +91,9 @@ public struct PuzzleProgress: Equatable {
 }
 
 public struct GameState: Equatable {
+    public var hasMovingHoles: Bool { holes.contains { $0.sway != nil } }
+    public var isGlass: Bool { !panes.isEmpty || holes.contains { $0.color != nil } }
+
     public var phase: Phase
     public var aspect: Float
     public var seed: Int64
@@ -83,6 +107,8 @@ public struct GameState: Equatable {
     public var holes: [Hole] = []
     public var stains: [Stain] = []
     public var creases: [Crease] = []
+    /// Trozos ya pintados de una hoja de vidrio, en el orden en que se llenaron sus huecos.
+    public var panes: [Pane] = []
     /// Gesto en curso, o nil si no hay ninguno.
     public var drag: Fold? = nil
     public var lastOutcome: FoldOutcome? = nil

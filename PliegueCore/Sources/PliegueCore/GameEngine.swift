@@ -1,3 +1,5 @@
+import Foundation
+
 /// Reglas del juego en Swift puro. Cada función recibe un estado y devuelve uno nuevo. El único
 /// estado interno es el generador de números al azar, que se reinicia con la semilla en `start`
 /// para que una partida sea reproducible.
@@ -21,9 +23,16 @@ public final class GameEngine {
     public func startPuzzle(_ level: PuzzleLevel, index: Int) -> GameState {
         var id = 1
         var dots: [InkDot] = []
-        for p in level.dots { dots.append(InkDot(id: id, pos: p)); id += 1 }
+        for (i, p) in level.dots.enumerated() {
+            dots.append(InkDot(id: id, pos: p, color: level.colors.isEmpty ? nil : level.colors[i]))
+            id += 1
+        }
         var holes: [Hole] = []
-        for p in level.holes { holes.append(Hole(id: id, pos: p, radius: Puzzle.holeRadius)); id += 1 }
+        for (i, p) in level.holes.enumerated() {
+            let sway = level.motions.first { $0.hole == i }.map { Sway(home: p, by: $0.by) }
+            holes.append(Hole(id: id, pos: p, radius: level.holeRadius, sway: sway, color: level.colors.isEmpty ? nil : level.colors[i]))
+            id += 1
+        }
         var stains: [Stain] = []
         for p in level.stains { stains.append(Stain(id: id, pos: p, radius: config.stainRadius)); id += 1 }
         var state = GameState(phase: .playing, aspect: Puzzle.aspect, seed: 0, daily: false, durationMs: config.durationMs)
@@ -38,7 +47,9 @@ public final class GameEngine {
 
     /// Avanza el tiempo. Solo corre en `.playing`: en `.ready` el reloj espera al primer doblez.
     public func tick(_ state: GameState, dtMs: Int64) -> GameState {
-        if state.puzzle != nil || state.phase != .playing || dtMs <= 0 { return state }
+        if state.phase != .playing || dtMs <= 0 { return state }
+        // El Puzle no tiene límite de tiempo: el reloj solo mueve los huecos.
+        if state.puzzle != nil { return withClock(state, elapsedMs: state.elapsedMs + dtMs) }
         var next = state
         let elapsed = state.elapsedMs + dtMs
         if elapsed >= state.durationMs {
@@ -52,6 +63,22 @@ public final class GameEngine {
         next.idleMs = state.idleMs + dtMs
         next.holes = drift(state.holes, aspect: state.aspect, dtMs: dtMs)
         if next.idleMs >= config.idleRenewMs && next.drag == nil { next = withNewLayout(next) }
+        return next
+    }
+
+    /// Coloca los huecos con vaivén donde les toca en ese momento.
+    public func withClock(_ state: GameState, elapsedMs: Int64) -> GameState {
+        guard state.hasMovingHoles else { return state }
+        var next = state
+        next.elapsedMs = elapsedMs
+        let turn = Double(elapsedMs % config.swayPeriodMs) / Double(config.swayPeriodMs)
+        let k = Float(sin(2 * Double.pi * turn))
+        next.holes = state.holes.map { hole in
+            guard let sway = hole.sway else { return hole }
+            var moved = hole
+            moved.pos = sway.home + sway.by * k
+            return moved
+        }
         return next
     }
 
@@ -157,6 +184,7 @@ public final class GameEngine {
         next.dots = state.dots.filter { !usedDots.contains($0.id) }
         next.holes = state.holes.filter { !usedHoles.contains($0.id) }
         next.creases = appendCrease(state.creases, fold: fold, aspect: state.aspect)
+        next.panes = state.panes + panes(for: res.matches, in: state)
         next.lastOutcome = FoldOutcome(fold: fold, matches: res.matches, stained: false, points: 0, multiplier: 1)
         next.matchedTotal = state.matchedTotal + matched
         next.perfectTotal = state.perfectTotal + res.matches.filter(\.perfect).count
@@ -167,6 +195,20 @@ public final class GameEngine {
         next.puzzle = progress
         next.phase = solved ? .finished : .playing
         return next
+    }
+
+    /// Los trozos de vidrio que pintan esos encajes. La frontera entre dos huecos es justo el pliegue
+    /// que llevaría uno al otro, así que basta recortar la hoja por cada uno de esos pliegues.
+    private func panes(for matches: [Match], in state: GameState) -> [Pane] {
+        let centers = state.holes.map(\.home) + state.panes.map(\.center)
+        return matches.compactMap { match in
+            guard let color = match.hole.color else { return nil }
+            let center = match.hole.home
+            let shape = centers.filter { $0 != center }.reduce(FoldMath.sheet(state.aspect)) { shape, other in
+                FoldMath.clipPolygon(shape, Fold(grab: other, to: center), keepFlap: false)
+            }
+            return Pane(color: color, center: center, shape: shape)
+        }
     }
 
     private func appendCrease(_ creases: [Crease], fold: Fold, aspect: Float) -> [Crease] {

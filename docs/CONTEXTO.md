@@ -60,6 +60,11 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 - Un doblez que lleva un punto a una mancha se **rechaza entero** y no cuenta. La mancha se marca en rojo durante el arrastre.
 - Deshacer y Reiniciar siempre disponibles. Cada hoja se desbloquea al resolver la anterior.
 - **Capítulo 1 · Papel:** 12 hojas en `app/src/main/java/com/pliegue/game/puzzle/Chapter1.kt`, todas con proporción 1,5 y huecos de radio 0,085.
+- **Capítulos 2 · Cartón y 3 · Seda (por ahora solo en iOS):** 12 hojas cada uno en `Chapter2.swift` (tres o cuatro dobleces) y `Chapter3.swift` (cuatro o cinco). Se eligieron por dificultad: doblar siempre lo que más puntos encaja casi nunca da tres estrellas. Van a continuación en `Puzzle.levels`: las estrellas se guardan por posición, así que los capítulos nuevos se añaden siempre al final.
+- **Movimiento y precisión (solo iOS):** en 10 hojas de los capítulos 2 y 3 uno o dos huecos van y vienen (`motions`), y en otras 6 los huecos son más pequeños (`holeRadius` 0,06). Todos los vaivenes de una hoja comparten ritmo y pasan por su sitio a la vez cada 3 segundos, así que el `par` siempre se puede lograr. Para llevar estos capítulos a Android hay que portar también `Sway` y `withClock`.
+- **Capítulo 4 · Vidrio (solo iOS):** hojas 37 a 48 en `Chapter4.swift`. Cada punto solo entra en el hueco de su color (`PuzzleLevel.colors`). Cada acierto pinta un trozo de la hoja (`Pane`): la zona más cercana a ese hueco que a cualquier otro. Al llenarlos todos queda un vitral completo, que se ve 1,5 s antes del resultado. En 11 de las 12 hojas, ignorar el color parece ofrecer una solución más corta. Los colores están en `GlassColors` (`Theme.swift`), con versión clara y oscura, y cada uno lleva un símbolo para quien no los distingue.
+- Al ejecutar desde Xcode (Debug) todas las hojas están abiertas, para poder probarlas. En la versión publicada se desbloquean en orden.
+- **Sin fin (solo iOS):** apartado propio con hojas creadas en el teléfono (`Endless.swift`), sin límite. El número del nivel es la semilla, así que el nivel 57 es la misma hoja para todos; **cambiar el generador cambia las hojas** de quien ya va avanzado. Se construyen desde sus dobleces, y solo se aceptan si el resolvedor confirma el `par` y, desde el nivel 11, si doblar siempre lo que más encaja no da tres estrellas. Van en ciclos de diez (respiro, lisa, manchas, movimiento, lisa, precisión, dos manchas, dos huecos en movimiento, pulso firme y hoja grande) y la dificultad sube hasta el nivel 31. `GameModel` crea cada hoja fuera del hilo principal y adelanta la siguiente.
 - Los niveles se generaron con `tools/niveles/generar.py` y se verificaron con un resolvedor. Un doblez útil siempre lleva un punto exactamente a un hueco, así que basta probar el pliegue de cada pareja (punto, hueco).
 - `PuzzleLevelsTest` repite esa comprobación con el motor real.
 
@@ -100,11 +105,19 @@ Juego Android para un solo jugador en Kotlin y Jetpack Compose. Propuesta: **un 
 - **La interfaz de Android no se compiló** en el entorno donde se escribió, porque no había SDK de Android: está revisada a mano. El primer paso al abrir el proyecto es compilar y corregir lo que marque Android Studio.
 - **La versión iOS no se compiló** (no había compilador de Swift): ni la app ni el paquete. Está revisada a mano; hay que abrirla en Xcode, compilar y ejecutar `swift test` en `ios/PliegueCore`.
 
+## Anuncios (iOS)
+
+- Un único anuncio, voluntario: un video de AdMob a cambio de una pista en el modo Puzle. Nada de Google se conecta hasta que el jugador lo pide.
+- La pista se busca antes del video. Si no hay salida, se avisa sin video.
+- La pista enseña un gesto que el jugador puede hacer: agarrar cerca del borde (1) y soltar en el 2. `PuzzleSolver.hint` traduce la solución a ese gesto, porque los puntos no se pueden agarrar. Cerca de las dos marcas el doblez se ajusta solo al exacto (`Hint.reach`), y la pista sigue a la vista hasta que encaja algún punto.
+- `HintAds.swift` tiene el bloque propio y `Pliegue-Info.plist` el ID de la app. En desarrollo siempre salen anuncios de prueba; nunca hay que tocar los anuncios reales propios. Poner `AdKeys.production` en nil esconde el botón en la versión publicada.
+- AdMob exige un `app-ads.txt` en la raíz del dominio que figure como Marketing URL en la App Store.
+
 ## Pendiente
 
 1. Compilar y probar en un teléfono real; ajustar la sensación del doblez (precisión, radios y animaciones).
 2. Comprobar si las hojas 9 a 12 del Puzle son justas o demasiado difíciles.
-3. Capítulo 2 del Puzle, con las mismas herramientas.
+3. Capítulos 2 y 3 del Puzle: hechos en iOS; falta probarlos en un iPhone y llevarlos a Android.
 4. Ideas aprobadas para después: dificultades desbloqueables (Papel, Cartón y Seda), modo Zen, colores de papel desbloqueables y compartir la hoja recuerdo como imagen.
 5. Google Play no es una opción (cuenta cerrada). Opciones para Android: itch.io, otras tiendas de Android o descarga directa del APK.
 6. iOS: compilar en Xcode, probar en un iPhone y preparar la App Store (Apple Developer Program, ficha y privacidad).
